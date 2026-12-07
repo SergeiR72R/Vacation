@@ -363,7 +363,7 @@
     let body;
     if (foodTab === 'recipes') {
       const r = RECIPES[recipeId] || RECIPES[Object.keys(RECIPES)[0]];
-      body = `<div class="strip !py-0 mb-4" role="tablist" aria-label="Рецепты">${Object.keys(RECIPES).map((id) => `<button type="button" role="tab" data-recipe-tab="${id}" aria-selected="${id === recipeId}" class="text-left rounded-xl border-2 px-3 py-2 min-w-[9.5rem] max-w-[12rem] ${id === recipeId ? 'border-amber bg-amber/15' : 'border-line bg-surface'}"><span class="eyebrow block !text-[.78rem]">${RECIPES[id].when}</span><b class="block leading-tight text-[.95rem]">${RECIPES[id].short}</b></button>`).join('')}</div>
+      body = `<div class="strip !py-0 mb-4 sm:grid sm:grid-cols-4 lg:grid-cols-7" id="recipeTabs" role="tablist" aria-label="Рецепты">${Object.keys(RECIPES).map((id) => `<button type="button" role="tab" data-recipe-tab="${id}" aria-selected="${id === recipeId}" class="text-left rounded-xl border-2 px-3 py-2 min-w-[9.5rem] max-w-[12rem] sm:min-w-0 sm:max-w-none ${id === recipeId ? 'border-amber bg-amber/15' : 'border-line bg-surface'}"><span class="eyebrow block !text-[.78rem]">${RECIPES[id].when}</span><b class="block leading-tight text-[.95rem]">${RECIPES[id].short}</b></button>`).join('')}</div>
         <article class="card overflow-hidden">
           ${photo(r.img, r.credit, r.title, 'aspect-[16/9] sm:aspect-[21/8]')}
           <div class="p-4 sm:p-6">
@@ -519,9 +519,20 @@
     document.title = (m && view !== 'home' ? `День ${m[1]}: ${dayData(+m[1]).title} · ` : '') + 'Новогодние Альпы 2026–2027';
     if (view === 'home') { tickCountdown(); if (!cdTimer) cdTimer = setInterval(tickCountdown, 1000); }
     if (view === 'map') initMap();
+    // на телефоне рецепты идут лентой: прокручиваем её к выбранному
+    const rt = $('#recipeTabs'), sel = rt && rt.querySelector('[aria-selected="true"]');
+    if (sel && rt.scrollWidth > rt.clientWidth) rt.scrollLeft = sel.offsetLeft - rt.offsetLeft - (rt.clientWidth - sel.offsetWidth) / 2;
     if (!keepScroll) window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', () => render(false));
+  // горизонтальные ленты (дни в шапке, рецепты на телефоне) крутятся и колесом мыши
+  document.addEventListener('wheel', (e) => {
+    const st = e.target.closest('.strip');
+    if (!st || st.scrollWidth <= st.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const max = st.scrollWidth - st.clientWidth;
+    if ((e.deltaY < 0 && st.scrollLeft <= 0) || (e.deltaY > 0 && st.scrollLeft >= max - 1)) return;
+    e.preventDefault(); st.scrollLeft += e.deltaY;
+  }, { passive: false });
   let lastW = document.documentElement.clientWidth, rt = null;
   window.addEventListener('resize', () => {
     const w = document.documentElement.clientWidth;
