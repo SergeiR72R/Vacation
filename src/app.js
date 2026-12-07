@@ -453,7 +453,7 @@
     const num = (k, label, unit, step, min, max) => `<label class="flex items-center gap-3 py-2.5 border-b border-line/70 last:border-0"><span class="flex-1 min-w-0"><b class="block leading-snug">${label}</b></span><span class="flex items-center gap-2"><input class="field !w-24 text-right" type="number" inputmode="decimal" id="b-${k}" data-b="${k}" value="${bud[k]}" step="${step}" min="${min}" max="${max}"><span class="text-sm text-ink2 w-14">${unit}</span></span></label>`;
     const group = (title, ic, html) => `<section class="card p-4 sm:p-5"><h3 class="eyebrow mb-1">${icon(ic, 'inline -mt-1 mr-1')}${title}</h3>${html}</section>`;
     return `<div class="wrap py-6 sm:py-10">
-      ${sectionHead('Считаем заранее', 'Калькулятор бюджета', 'Меняйте переключатели: итог на пятерых и на одного пересчитывается сразу. Цены сверены в декабре 2026 года, оценочные суммы отмечены знаком ≈.')}
+      ${sectionHead('Считаем заранее', 'Калькулятор бюджета', 'Меняйте переключатели: итог на пятерых и на одного пересчитывается сразу. Оценочные суммы отмечены знаком ≈.')}
       <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] items-start">
         <div class="grid gap-4 min-w-0">
           ${group('Состав', 'users', seg('seniors', 'Сколько взрослых старше 65 лет', [[0, 'никого'], [1, 'один'], [2, 'двое']]) + sw('kidUnder8', 'Дочке меньше 8 лет', 'бесплатно на Skyway, в Шампорше и на канатках в Пилу и Червинии; нужен паспорт'))}
@@ -488,8 +488,6 @@
       </div>
       <section class="mt-8">${sectionHead('Чтобы не растеряться в кафе и на парковке', 'Словарик путешественника')}
         <dl class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">${GLOSSARY.map((g) => `<div class="card p-3"><dt class="flex items-baseline gap-2"><b class="display text-xl normal-case">${g[0]}</b><span class="text-xs text-ink2 uppercase tracking-wider">${g[1]}</span></dt><dd class="text-[.93rem] text-ink2 mt-1">${g[2]}</dd></div>`).join('')}</dl></section>
-      <section class="mt-8">${sectionHead('Что мы исправили в исходном плане', 'Проверка фактов', 'План сверен с официальными сайтами в декабре 2026 года. Вот что отличается от первоначального варианта.')}
-        <div class="grid gap-2">${FACTCHECK.map(note).join('')}</div></section>
       <section class="mt-8 no-print"><div class="card p-4 sm:p-5 flex flex-wrap items-center gap-3"><div class="min-w-0 flex-1"><h3 class="display text-2xl">Бумажная копия</h3><p class="text-sm text-ink2">${inFrame ? 'Печать работает, когда сайт открыт в обычном браузере (Chrome, Safari), а не внутри приложения.' : 'Соберём все семь дней в один документ: в окне печати выберите «Сохранить как PDF».'}</p></div>${inFrame ? '' : `<button type="button" class="btn btn-primary" data-print>${icon('printer')}Печать всего плана в PDF</button>`}</div></section>
       <section class="mt-8 text-sm text-ink2"><h3 class="eyebrow mb-2">Фотографии</h3><p class="max-w-[80ch]">${CREDITS.map((c) => `${esc(c.t)}: <a class="underline" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.a)}</a>, ${esc(c.l)}`).join(' · ')}. Источник: Wikimedia Commons. Маршруты на карте: © участники OpenStreetMap.</p></section>
     </div>`;
