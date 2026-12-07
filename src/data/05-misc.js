@@ -25,7 +25,7 @@ const BUDGET = {
   defaults: {
     seniors: 2, kidUnder8: true, cons: 7.5, fuel: 1.92, vignette: true,
     bard: true, gruyeres: false,
-    piamprato: true, piamAdults: 0, variant: 'a', skiers: 2, aostaTicket: false, cinema: 'museum', cervLift: 'pm',
+    piamprato: true, piamAdults: 0, variant: 'a', skiers: 2, aostaTicket: false, cinema: 'museum', cervLift: 'pr',
     grocery: 55, nye: 60, pizza: 1, pizzaCost: 75, coffee: 10, stay: 0,
   },
 };
@@ -72,7 +72,7 @@ const CHECKLIST = [
   },
   {
     name: 'Одежда', items: [
-      { id: 'c-warm', t: 'Тёплая одежда на −15 °C и ветер для высоты 2555 м', d: 'Термобельё, пуховик, шапка, варежки, шарф или бафф.' },
+      { id: 'c-warm', t: 'Тёплая одежда на −20 °C и ветер для высоты 3480 м', d: 'Термобельё, пуховик, шапка, варежки, шарф или бафф.' },
       { id: 'c-glasses', t: 'Солнцезащитные очки и крем с SPF 50', d: 'На снегу и на высоте солнце обжигает даже в декабре.' },
       { id: 'c-boots', t: 'Нескользящая обувь, ледоступы для старших' },
       { id: 'c-ski', t: 'Лыжные штаны и перчатки для дочки, сменные варежки' },
