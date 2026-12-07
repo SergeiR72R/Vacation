@@ -258,7 +258,7 @@
         <div class="wrap relative pt-16 pb-8 sm:pt-28 sm:pb-12">
           <p class="eyebrow !text-amber">Семейное автопутешествие · 7 дней · 6 ночей</p>
           <h1 class="display text-[3.2rem] leading-[.95] sm:text-8xl mt-2">Новогодние<br>Альпы</h1>
-          <p class="mt-3 max-w-[52ch] text-white/90 text-lg">Из Мангейма через Грюйер и Монблан в долины Гран-Парадизо, обратно через Сен-Готард и Люцерн.</p>
+          <p class="mt-3 max-w-[52ch] text-white/90 text-lg">Из Мангейма через Грюйер, Женевское озеро и Монблан в долины Гран-Парадизо, обратно через Сен-Готард и Люцерн.</p>
           <div id="countdown" class="mt-6 flex flex-wrap items-end gap-x-5 gap-y-2" aria-live="off"></div>
           <dl class="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/15 rounded-2xl overflow-hidden text-center">
             ${[[`≈ ${km}`, 'километров'], ['4', 'страны: DE · CH · FR · IT'], ['3466 м', 'высшая точка, Пунта Хельброннер'], ['5', 'человек, 1 автомобиль']].map((s) => `<div class="bg-night/70 backdrop-blur px-2 py-3"><dt class="num text-3xl sm:text-4xl text-amber">${s[0]}</dt><dd class="text-xs sm:text-sm text-white/80">${s[1]}</dd></div>`).join('')}
@@ -426,7 +426,7 @@
       ['Пиццерии', b.pizza * b.pizzaCost, `${b.pizza} × ≈ ${b.pizzaCost} € на пятерых`],
       ['Кофе и горячий шоколад', b.coffee * 6, `${b.coffee} €/день × 6`],
     ];
-    const park = [['Парковки', BUDGET.parkBase + BUDGET.parkVariant[v] + (sky ? 6 : 0), 'Грюйер, Skyway, Ивреа, Беллинцона, Люцерн']];
+    const park = [['Парковки', BUDGET.parkBase + BUDGET.parkVariant[v] + (sky ? 6 : 0), 'Грюйер, Веве, Skyway, Ивреа, Беллинцона, Люцерн']];
     const cats = [['Дорога', 'car', road], ['Подъёмники и билеты', 'ticket', tickets], ['Лыжи и прокат', 'snowflake', ski], ['Еда', 'utensils', food], ['Парковки', 'square-parking', park]];
     if (b.stay > 0) cats.push(['Жильё', 'bed-double', [['Жильё за 6 ночей', b.stay, 'ваша сумма']]]);
     const out = cats.map((c) => ({ name: c[0], ic: c[1], rows: c[2], sum: c[2].reduce((s, r) => s + r[1], 0) }));

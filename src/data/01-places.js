@@ -10,6 +10,8 @@ const PLACES = {
   gruyeres: { name: 'Грюйер, Rue du Bourg', kind: 'sight', lat: 46.5837, lon: 7.0816, q: 'Rue du Bourg, 1663 Gruyères, Switzerland', note: 'Средневековый городок', day: 1 },
   'gruyeres-castle': { name: 'Замок Грюйер', kind: 'sight', lat: 46.5848, lon: 7.0841, q: 'Château de Gruyères, Switzerland', note: 'XIII век, вид на предальпы', day: 1 },
   'gruyeres-p3': { name: 'Parking P3, Грюйер', kind: 'parking', lat: 46.5835, lon: 7.0774, q: 'Parking P3, Route de la Cité, 1663 Gruyères, Switzerland', note: '1 CHF/ч, 7 минут пешком', day: 1 },
+  vevey: { name: 'Вилка в озере и памятник Чаплину, Веве', kind: 'sight', lat: 46.4578, lon: 6.8462, q: 'La Fourchette, Quai Perdonnet, 1800 Vevey, Switzerland', note: 'Набережная Женевского озера', day: 1 },
+  'vevey-p': { name: 'Парковка Place du Marché, Веве', kind: 'parking', lat: 46.4596, lon: 6.8422, q: 'Place du Marché, 1800 Vevey, Switzerland', note: '≈ 2 CHF/ч, 6 минут до вилки', day: 1 },
   'lidl-cluses': { name: 'Lidl, Клюз', kind: 'food', lat: 46.0678, lon: 6.5835, q: 'Lidl, 350 Avenue de Châtillon, 74300 Cluses, France', note: 'Пн–сб до 19:30', day: 1 },
 
   chamonix: { name: 'Шамони, Place Balmat', kind: 'sight', lat: 45.9231, lon: 6.8695, q: 'Place Balmat, 74400 Chamonix-Mont-Blanc, France', note: 'Запасной план при облаках', day: 2 },

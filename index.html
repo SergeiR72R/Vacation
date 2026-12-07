@@ -51,8 +51,8 @@
 <script id="leaflet-js" src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer onerror="this.dataset.failed=1"></script>
 <script>
 /* Сгенерировано: линии маршрутов (OSRM, © участники OpenStreetMap) и авторы фотографий (Wikimedia Commons). */
-const ROUTES = {"d1": "o{`mH}wtr@fjE{jMjpRgn@jaNiuLnkK`bB`tn@ju_@`gc@`dv@rxt@zin@`{Nz_CpiMryQdw]bjHvu\\gqKrkVpug@hwZxuKfgVpgAneMs_PjnHyXleCojYpeb@_iOr~V~vk@jcZdkE|oTtaSlgc@~}hAx{QwHnfKjwHbkG{hFy|Hv`Er_CxcOr~Xf}Njc@|xGy{Pfru@x|ExlBznXrh_AtyO|oLtiUc`Ap}Heb]j}NcvOsFo~c@coB|}AvPclE", "d2": "yqgxGwihg@yTyjArCdxG~\\}wAjfDfFl`AysC`_FmcCz_GuDtrFkkCxoB}sJkkC}yCt_@u{C|}E{pEgpBcuLj{@xz@iDs{@t}Ki|LrkBmkBgBwlArtEid@~mBodDfG||@~b@}nHlcC_uDe@ebCzdFqiKve@{lJemE{sNa~@{|M`Wq|Key@k_JrGo`Tcf@{tDxx@uuDhsBklBztElHhkHyqIzbEckBzk@wjFjlA_zB~sJabFt`GhMxfDeiCp~Abb@nrCdcOlsExmDxXhxCqJx{DksElgLoOzzBcoIfvCyqBdgF", "d3": "{gttG_l~l@mA{KjDkVsCk@o@mKgH~@gCqHwIqDaOkViNmBii@{UmXpJa[iFaFbFih@hFsEfNeOxNqVzIfEvFySxAeQbN_JnLcAvElB~EVoAWnAmB_FbAwE~IoLdQcNxSyAgEwFpV{IdOyNdE}MhG[C{AkHcFw@wRmJoOmQcKsBiGgIOYgEdEmBeJN}JuH}CsJcDik@iJ_TYkFaGcGeNfDmEkBnBzEsKaDw@cEiAjHiGvD|BgGeAeH}@tFmIjF}PcCgJxAuJ|H_GbCo@~FtHi@bJyIoAoEnAiBjL{AbNnCnJyF|@uFdAdH}BfGhGwDhAkHv@bErK`DoB{ElEjBdNgD`GbGXjFhJ~SbDhk@nB~G`KvJnK@eElBXfEfINrBhGlQbKlJnObBfTnLtE`[}C`FcF`[hFfYoJxWbNn^|IpOpVvIpDfCpHlF{AjBbBGvHxCx@kDjVlAzK", "d4": "{gttG_l~l@hBik@lf@mK~bA{hD`v@eXp]mp@t~@yPbTh_@|c@mb@nMvLvKmVtO|Fra@sTwZU~b@_Wnu@VmJrnAvG|`Bfp@fkBva@f|EuIfhCur@fkCoPjuBqk@fjAc]|M_Sbw@oB|q@f\\h{BDpuBwj@hqDsjBzvEeCj_@|Lbf@{K|dAjSnk@xc@pUvKpn@b[zQlf@x|ApHra@sGpnBrGqnBgHy`@wf@s}Ac[{QwKqn@yc@qUkSok@zK}dAyLur@|rAydEvZ{d@vj@iqDCytBg\\m{BlBqr@~Rcw@b]}Mpk@gjAnPkuBtr@gkCxImfCsTagDwPgdAwh@ipAaJuxAtR{yAhCudBvPaz@rw@etA~O}xAfd@m`A`d@fe@wBxs@ldBj_B~BxKwJeHza@n{@`f@_`@o\\wlAn\\vlAaf@~_@{a@o{@vJdH_CyKmdBk_BvBys@{c@if@cf@xaAmTfeBohAxtAqWxpAtHf]qFrS_i@hDaa@`VvZTsa@rTuO}FwKlVoMwL}c@lb@_I}\\gn@TqZvM{c@ju@uk@tMagAlnDmf@lKiBhk@", "d5": "{gttG_l~l@hBik@lf@mK~bA{hD`v@eXp]mp@t~@yPbTh_@|c@mb@nMvLvKmVtO|Fra@sTwZU`a@aVfo@wCkGmr@pWypAzkAi{AbSg`BhtBoqFcCeiA~Qk~@uJgX^}m@{Op@_DehCa`BefB{aAlRqOmNua@}jA_UkeBbBanA_uBioGjFeOeRiv@y`BiL_lDnkCmnFsSu~DjdBkxAjsAw`Bjj@ip@ddAwNcYiZ`MgF|uEyHt]ac@~WtJqFjWmPxHu]bF_sEb[gN|Sp^zj@_kAp`Bcj@ruAgqAvrBydAv{Boe@tcErWtqDcmCntAlXxQxl@yL{FgY_}Ak`@wVwj@ewAzTuF`Jkt@ts@mMmu@~HrCcU|P_C}P~BsCbUiXVmS`sApWoAnc@lkAfSdDpLtY|X|vA~{Bl_HcB`nA~TjeBta@|jApOlNzaAmRbdBxtB^|zBnZfdA_Rj~@rCteAuu@v`CwTtR_Nb{@m[|d@aQv~A{kAh{AqWxpAdIxXyFzWgi@nDaa@`VvZTsa@rTuO}FwKlVoMwL}c@lb@cTi_@u~@xPq]lp@av@dX_cAzhDmf@lKiBhk@", "d6a": "{gttG_l~l@hBik@lf@mK~bA{hD`v@eXp]mp@t~@yPbTh_@|c@mb@nMvLvKmVtO|Fra@sTwZU`a@aVfo@wCkGmr@pWypAzkAi{AbSg`BhtBoqFcCeiA~Qk~@uJgX^}m@{Op@_DehCa`BefB{aAlRqOmNua@}jA_UkeBbBanA_uBioGjFeOuSyw@i_ByJioDhlCywDkYqz@lFswDrbBewArrAy|Ajg@_u@rgA_NqYiZ`M}H`xBzEdq@yM|`BgVrQiNePeOhDw\\`Vzg@zC}Ihd@yIoIzQ|b@aWeIfZj}@wApaAdh@nqBchAdwB?kKy[tiBvD~nBuEcK{Tpv@bXzhDcX{hDzTqv@tEbKwD_oBx[uiB?jKbhAewBeh@oqBvAqaAgZk}@`WdI{Qyb@xIjI|Iid@ef@eD`[wUdOiDhNdPfVsQ|M_~A_Fct@xHcuBb[gN|Sp^zj@_kAp`Bcj@lxAgsA~xDubBtw@oEttD`Zzg@wRdkC}yBbzAdUhTvj@aO|PrJV~tBhoGcB`nA~TjeBta@|jApOlNzaAmRbdBxtB^|zBnZfdA_Rj~@bCdiAeu@f}BwTtRqNj|@{Ztc@aQv~A{kAh{AqWxpAdIxXyFzWgi@nDaa@`VvZTsa@rTuO}FwKlVoMwL}c@lb@cTi_@u~@xPq]lp@av@dX_cAzhDmf@lKiBhk@", "d6b": "{gttG_l~l@vmBsaFrtAsiAt~@yPbTh_@`iDivAdOgdCzkAi{AbSg`BhtBoqFzMqhCuIegA{Op@_DehCa`BefBmrA~Buw@iqDbBanAsbCmxI__BuJ_lDnkCmnFsS{_EbeBi|Dx`C}w@bsAmy@jiGgkE`uB}dD|aFijCboBemFuBgqApaBwx@nsD|e@jtDoQxoChTxsEkJh~Hlj@~`C{KfcBtZ`yBcd@rpGvWtwF~e@p`AnKxnHxlBlyDxGxmAs\\{cAng@pwAgQgbB{mB}xDkPumE|Ci`Bee@q|@sXg}Ffd@snGuZcyBzKicBkj@}`ChJi~HiTusErQolCcf@{tDxx@uuDhsBklBztElHheCcoB~dDuaFzbEckBzk@wjFjlA_zBhqJ}`FrvFzPp~DomC`uA`e@wEdn@r`C`pGcB`nAdx@`rD|qAwCbdBxtB^|zBnZfdAkM`eC{vBnvFaQv~A{kAh{AeUncCacD`wAcTi_@u~@xPstAriAwmBraF", "d6c": "{gttG_l~l@vmBsaFrtAsiAt~@yPbTh_@`iDivAdOgdCzkAi{AvSsaB`c@w}@l_@h_@jc@wz@faIp`@~Tag@fg@dNvgFq{@ld@d[rx@of@fV~gAh~ChNtlCn}BrVcn@x`Abk@nfBuU`i@uh@f|@muDf{@_}@ndFs_AlfB^pcA||@`W}y@dzBjc@h{@mb@uEuRks@nq@slDcbAaJro@wbCuQwhFf`Ag{@z|@g|@puDwlCx|@mdAwg@yYpk@oiC}zBi~CiNgV_hAsx@nf@md@e[smGrj@k\\bh@uyH}c@}e@x~@a_@o`@_f@laAeQb_B{kAh{AeUncCacD`wAcTi_@u~@xPstAriAwmBraF", "d7": "{gttG_l~l@fbMauJneFitP{tJ{~^bcM{|u@odJonLmbEca_@{`AktuAu}Fi~p@qaL~{Ha`m@woH{_HhbPmiJimAscPlsLclXwg@ciJ}|RwqDqhCc}VdiNesVlu[mpN~zl@gkZkd@ujOsgNilVnwHamM~qRkhB|{g@{zLzJkiV|c`@cyFz_^cnQlyJwt@`tTg|EupDcjUbwEqaK|kIg{BvzXai\\drQ{mk@gaNuhWioh@}r\\nrK_h^ouHosL}iQubOufCwot@ian@akc@_hv@cyZgmU}s_@meMoqMflMwtSzn@yjDpmM"};
-const LEGS = {"d1": [[254, 155], [161, 118], [164, 124], [10, 17]], "d2": [[63, 64], [12, 15], [113, 92], [24, 34]], "d3": [[7, 12], [9, 14], [11, 18]], "d4": [[38, 54], [9, 11], [47, 64], [14, 21], [13, 20]], "d5": [[62, 75], [31, 35], [44, 64]], "d6a": [[80, 92], [80, 92]], "d6b": [[122, 111], [105, 96]], "d6c": [[63, 76], [63, 76]], "d7": [[237, 190], [141, 111], [352, 221]]};
+const ROUTES = {"d1": "o{`mH}wtr@fjE{jMjpRgn@jaNiuLnkK`bB`tn@ju_@`gc@`dv@rxt@zin@`{Nz_CpiMryQdw]bjHvu\\gqKrkVpug@hwZxuKfgVpgAneMs_PjnHyXleCojYpeb@_iOr~V~vk@jcZdkE|oTtaSlgc@~}hAx{QwHnfKjwHbkG{hFy|Hv`EdbC`iO|{\\ncWqwSh_v@`~EhpB`gV|j|@lhPfpNjbWye@||Hga]j}NcvOsFo~c@coB|}AvPclE", "d2": "yqgxGwihg@yTyjArCdxG~\\}wAjfDfFl`AysC`_FmcCz_GuDtrFkkCxoB}sJkkC}yCt_@u{C|}E{pEgpBcuLj{@xz@iDs{@t}Ki|LrkBmkBgBwlArtEid@~mBodDfG||@~b@}nHlcC_uDe@ebCzdFqiKve@{lJemE{sNa~@{|M`Wq|Key@k_JrGo`Tcf@{tDxx@uuDhsBklBztElHhkHyqIzbEckBzk@wjFjlA_zB~sJabFt`GhMxfDeiCp~Abb@nrCdcOlsExmDxXhxCqJx{DksElgLoOzzBcoIfvCyqBdgF", "d3": "{gttG_l~l@mA{KjDkVsCk@o@mKgH~@gCqHwIqDaOkViNmBii@{UmXpJa[iFaFbFih@hFsEfNeOxNqVzIfEvFySxAeQbN_JnLcAvElB~EVoAWnAmB_FbAwE~IoLdQcNxSyAgEwFpV{IdOyNdE}MhG[C{AkHcFw@wRmJoOmQcKsBiGgIOYgEdEmBeJN}JuH}CsJcDik@iJ_TYkFaGcGeNfDmEkBnBzEsKaDw@cEiAjHiGvD|BgGeAeH}@tFmIjF}PcCgJxAuJ|H_GbCo@~FtHi@bJyIoAoEnAiBjL{AbNnCnJyF|@uFdAdH}BfGhGwDhAkHv@bErK`DoB{ElEjBdNgD`GbGXjFhJ~SbDhk@nB~G`KvJnK@eElBXfEfINrBhGlQbKlJnObBfTnLtE`[}C`FcF`[hFfYoJxWbNn^|IpOpVvIpDfCpHlF{AjBbBGvHxCx@kDjVlAzK", "d4": "{gttG_l~l@hBik@lf@mK~bA{hD`v@eXp]mp@t~@yPbTh_@|c@mb@nMvLvKmVtO|Fra@sTwZU~b@_Wnu@VmJrnAvG|`Bfp@fkBva@f|EuIfhCur@fkCoPjuBqk@fjAc]|M_Sbw@oB|q@f\\h{BDpuBwj@hqDsjBzvEeCj_@|Lbf@{K|dAjSnk@xc@pUvKpn@b[zQlf@x|ApHra@sGpnBrGqnBgHy`@wf@s}Ac[{QwKqn@yc@qUkSok@zK}dAyLur@|rAydEvZ{d@vj@iqDCytBg\\m{BlBqr@~Rcw@b]}Mpk@gjAnPkuBtr@gkCxImfCsTagDwPgdAwh@ipAaJuxAtR{yAhCudBvPaz@rw@etA~O}xAfd@m`A`d@fe@wBxs@ldBj_B~BxKwJeHza@n{@`f@_`@o\\wlAn\\vlAaf@~_@{a@o{@vJdH_CyKmdBk_BvBys@{c@if@cf@xaAmTfeBohAxtAqWxpAtHf]qFrS_i@hDaa@`VvZTsa@rTuO}FwKlVoMwL}c@lb@_I}\\gn@TqZvM{c@ju@uk@tMagAlnDmf@lKiBhk@", "d5": "{gttG_l~l@hBik@lf@mK~bA{hD`v@eXp]mp@t~@yPbTh_@|c@mb@nMvLvKmVtO|Fra@sTwZU`a@aVfo@wCkGmr@pWypAzkAi{AbSg`BhtBoqFcCeiA~Qk~@uJgX^}m@{Op@_DehCa`BefB{aAlRqOmNua@}jA_UkeBbBanA_uBioGjFeOeRiv@y`BiL_lDnkCmnFsSu~DjdBkxAjsAw`Bjj@ip@ddAwNcYiZ`MgF|uEyHt]ac@~WtJqFjWmPxHu]bF_sEb[gN|Sp^zj@_kAp`Bcj@ruAgqAvrBydAv{Boe@tcErWtqDcmCntAlXxQxl@yL{FgY_}Ak`@wVwj@ewAzTuF`Jkt@ts@mMmu@~HrCcU|P_C}P~BsCbUiXVmS`sApWoAnc@lkAfSdDpLtY|X|vA~{Bl_HcB`nA~TjeBta@|jApOlNzaAmRbdBxtB^|zBnZfdA_Rj~@rCteAuu@v`CwTtR_Nb{@m[|d@aQv~A{kAh{AqWxpAdIxXyFzWgi@nDaa@`VvZTsa@rTuO}FwKlVoMwL}c@lb@cTi_@u~@xPq]lp@av@dX_cAzhDmf@lKiBhk@", "d6a": "{gttG_l~l@hBik@lf@mK~bA{hD`v@eXp]mp@t~@yPbTh_@|c@mb@nMvLvKmVtO|Fra@sTwZU`a@aVfo@wCkGmr@pWypAzkAi{AbSg`BhtBoqFcCeiA~Qk~@uJgX^}m@{Op@_DehCa`BefB{aAlRqOmNua@}jA_UkeBbBanA_uBioGjFeOuSyw@i_ByJioDhlCywDkYqz@lFswDrbBewArrAy|Ajg@_u@rgA_NqYiZ`M}H`xBzEdq@yM|`BgVrQiNePeOhDw\\`Vzg@zC}Ihd@yIoIzQ|b@aWeIfZj}@wApaAdh@nqBchAdwB?kKy[tiBvD~nBuEcK{Tpv@bXzhDcX{hDzTqv@tEbKwD_oBx[uiB?jKbhAewBeh@oqBvAqaAgZk}@`WdI{Qyb@xIjI|Iid@ef@eD`[wUdOiDhNdPfVsQ|M_~A_Fct@xHcuBb[gN|Sp^zj@_kAp`Bcj@lxAgsA~xDubBtw@oEttD`Zzg@wRdkC}yBbzAdUhTvj@aO|PrJV~tBhoGcB`nA~TjeBta@|jApOlNzaAmRbdBxtB^|zBnZfdA_Rj~@bCdiAeu@f}BwTtRqNj|@{Ztc@aQv~A{kAh{AqWxpAdIxXyFzWgi@nDaa@`VvZTsa@rTuO}FwKlVoMwL}c@lb@cTi_@u~@xPq]lp@av@dX_cAzhDmf@lKiBhk@", "d6b": "{gttG_l~l@vmBsaFrtAsiAt~@yPbTh_@`iDivAdOgdCzkAi{AbSg`BhtBoqFzMqhCuIegA{Op@_DehCa`BefBmrA~Buw@iqDbBanAsbCmxI__BuJ_lDnkCmnFsS{_EbeBi|Dx`C}w@bsAmy@jiGgkE`uB}dD|aFijCboBemFuBgqApaBwx@nsD|e@jtDoQxoChTxsEkJh~Hlj@~`C{KfcBtZ`yBcd@rpGvWtwF~e@p`AnKxnHxlBlyDxGxmAs\\{cAng@pwAgQgbB{mB}xDkPumE|Ci`Bee@q|@sXg}Ffd@snGuZcyBzKicBkj@}`ChJi~HiTusErQolCcf@{tDxx@uuDhsBklBztElHheCcoB~dDuaFzbEckBzk@wjFjlA_zBhqJ}`FrvFzPp~DomC`uA`e@wEdn@r`C`pGcB`nAdx@`rD|qAwCbdBxtB^|zBnZfdAkM`eC{vBnvFaQv~A{kAh{AeUncCacD`wAcTi_@u~@xPstAriAwmBraF", "d6c": "{gttG_l~l@vmBsaFrtAsiAt~@yPbTh_@`iDivAdOgdCzkAi{AvSsaB`c@w}@l_@h_@jc@wz@faIp`@~Tag@fg@dNvgFq{@ld@d[rx@of@fV~gAh~ChNtlCn}BrVcn@x`Abk@nfBuU`i@uh@f|@muDf{@_}@ndFs_AlfB^pcA||@`W}y@dzBjc@h{@mb@uEuRks@nq@slDcbAaJro@wbCuQwhFf`Ag{@z|@g|@puDwlCx|@mdAwg@yYpk@oiC}zBi~CiNgV_hAsx@nf@md@e[smGrj@k\\bh@uyH}c@}e@x~@a_@o`@_f@laAeQb_B{kAh{AeUncCacD`wAcTi_@u~@xPstAriAwmBraF", "d7": "{gttG_l~l@fbMauJneFitP{tJ{~^bcM{|u@odJonLmbEca_@{`AktuAu}Fi~p@qaL~{Ha`m@woH{_HhbPmiJimAscPlsLclXwg@ciJ}|RwqDqhCc}VdiNesVlu[mpN~zl@gkZkd@ujOsgNilVnwHamM~qRkhB|{g@{zLzJkiV|c`@cyFz_^cnQlyJwt@`tTg|EupDcjUbwEqaK|kIg{BvzXai\\drQ{mk@gaNuhWioh@}r\\nrK_h^ouHosL}iQubOufCwot@ian@akc@_hv@cyZgmU}s_@meMoqMflMwtSzn@yjDpmM"};
+const LEGS = {"d1": [[254, 155], [161, 118], [39, 35], [129, 100], [10, 17]], "d2": [[63, 64], [12, 15], [113, 92], [24, 34]], "d3": [[7, 12], [9, 14], [11, 18]], "d4": [[38, 54], [9, 11], [47, 64], [14, 21], [13, 20]], "d5": [[62, 75], [31, 35], [44, 64]], "d6a": [[80, 92], [80, 92]], "d6b": [[122, 111], [105, 96]], "d6c": [[63, 76], [63, 76]], "d7": [[237, 190], [141, 111], [352, 221]]};
 const IMG = {
  "hero.jpg": {
   "t": "Монблан из долины Валь-Ферре",
@@ -221,6 +221,12 @@ const IMG = {
   "a": "Acquario51",
   "l": "CC BY-SA 4.0",
   "u": "https://commons.wikimedia.org/wiki/File:Champorcher_-_Comune_di_Champorcher_-_2023-09-27_17-49-53_008.jpg"
+ },
+ "vevey.jpg": {
+  "t": "Вилка в Женевском озере, Веве",
+  "a": "GulsenGoksel",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Vevey_in-May_2018_12_copy.jpg"
  }
 };
 const CREDITS = Object.keys(IMG).map((k) => IMG[k]);
@@ -237,6 +243,8 @@ const PLACES = {
   gruyeres: { name: 'Грюйер, Rue du Bourg', kind: 'sight', lat: 46.5837, lon: 7.0816, q: 'Rue du Bourg, 1663 Gruyères, Switzerland', note: 'Средневековый городок', day: 1 },
   'gruyeres-castle': { name: 'Замок Грюйер', kind: 'sight', lat: 46.5848, lon: 7.0841, q: 'Château de Gruyères, Switzerland', note: 'XIII век, вид на предальпы', day: 1 },
   'gruyeres-p3': { name: 'Parking P3, Грюйер', kind: 'parking', lat: 46.5835, lon: 7.0774, q: 'Parking P3, Route de la Cité, 1663 Gruyères, Switzerland', note: '1 CHF/ч, 7 минут пешком', day: 1 },
+  vevey: { name: 'Вилка в озере и памятник Чаплину, Веве', kind: 'sight', lat: 46.4578, lon: 6.8462, q: 'La Fourchette, Quai Perdonnet, 1800 Vevey, Switzerland', note: 'Набережная Женевского озера', day: 1 },
+  'vevey-p': { name: 'Парковка Place du Marché, Веве', kind: 'parking', lat: 46.4596, lon: 6.8422, q: 'Place du Marché, 1800 Vevey, Switzerland', note: '≈ 2 CHF/ч, 6 минут до вилки', day: 1 },
   'lidl-cluses': { name: 'Lidl, Клюз', kind: 'food', lat: 46.0678, lon: 6.5835, q: 'Lidl, 350 Avenue de Châtillon, 74300 Cluses, France', note: 'Пн–сб до 19:30', day: 1 },
 
   chamonix: { name: 'Шамони, Place Balmat', kind: 'sight', lat: 45.9231, lon: 6.8695, q: 'Place Balmat, 74400 Chamonix-Mont-Blanc, France', note: 'Запасной план при облаках', day: 2 },
@@ -317,6 +325,31 @@ const GUIDES = {
       { k: 'yt', id: 'dWdzL9pCwmc', t: 'Прогулка по Грюйеру', s: 'Loisirs.ch' },
     ],
     links: [['Сайт замка', 'https://www.chateau-gruyeres.ch/en/information/'], ['Parking P3', 'https://fribourg.ch/fr/la-gruyere/parkings/gruyeres-parking-p3/']],
+  },
+  vevey: {
+    kicker: 'Швейцария · Женевское озеро', title: 'Веве', alt: 375, img: 'vevey.jpg', place: 'vevey-p',
+    lead: 'Тихий городок на берегу Женевского озера, где Чарли Чаплин прожил последние 25 лет жизни. Полчаса на набережной между двумя долгими перегонами: вода, горы на французском берегу и самая большая вилка в мире.',
+    facts: [['На прогулку', '35 минут'], ['Вход', 'бесплатно'], ['Пешком', 'около 1 км'], ['От парковки', '6 минут']],
+    body: [
+      '<b>Вилка</b> La Fourchette воткнута прямо в озеро в нескольких метрах от набережной, перед музеем питания Alimentarium. Её высота 8 метров, она из нержавеющей стали. Скульптор Жан-Пьер Цауг сделал её в 1995 году к десятилетию музея, и простоять она должна была одно лето. Потом вилку увезли, в 2007 году она вернулась в озеро, а в конце 2008 года кантон разрешил оставить её навсегда. С 2014 года она числится в Книге рекордов Гиннесса как самая большая вилка в мире.',
+      '<b>Чаплину</b> в 1952 году закрыли въезд в США, и он поселился в соседнем Корсье-сюр-Веве, где прожил до смерти в 1977 году. Бронзовый памятник Бродяге с тросточкой работы Джона Дабльдея поставили на набережной в 1982 году. Сфотографироваться рядом с ним любят все возрасты.',
+    ],
+    walkTitle: 'Короткий круг по набережной',
+    walk: [
+      { t: 'От Place du Marché к озеру', m: '3 мин', d: 'Огромная рыночная площадь выходит прямо на воду. В ясный день напротив видны горы Шабле на французском берегу, левее, вглубь долины Роны, зубцы Дан-дю-Миди.' },
+      { t: 'Вдоль Quai Perdonnet до Чаплина', m: '5 мин', d: 'Идите налево (на восток) вдоль воды. Памятник стоит среди клумб на набережной, рядом с музеем Alimentarium.' },
+      { t: 'Вилка в озере', m: '10 мин', d: 'Сотня шагов дальше по набережной. Лучший кадр с камней у самой воды: вилка на фоне гор. С правильного угла на фото вилку можно «держать» в руке.' },
+      { t: 'Обратно к машине', m: '15 мин', d: 'Тем же путём по набережной или через старые улочки за площадью. Чай из термоса, и в путь: до Клюза почти два часа.' },
+    ],
+    prices: [['Прогулка, вилка, памятник', 'бесплатно'], ['Парковка Place du Marché', '≈ 2 CHF/ч, до 3 часов']],
+    parking: [
+      { name: 'Place du Marché', addr: 'Place du Marché, 1800 Vevey · большая открытая парковка у озера', price: '≈ 2 CHF/ч', note: 'платно днём, максимум 3 часа', place: 'vevey-p' },
+    ],
+    tips: [
+      { k: 'info', t: 'Остановка необязательная. Если выезжаете из Грюйера позже 13:45 или навигатор показывает пробку у Женевы, проезжайте мимо: важнее успеть в Lidl и подняться по серпантину до темноты.' },
+      { k: 'warn', t: 'У воды зимой ветрено и сыро: шапки и перчатки возьмите из багажника заранее.' },
+    ],
+    links: [['Вилка: история на сайте Alimentarium', 'https://www.alimentarium.org/en/story/worlds-biggest-fork-front-alimentarium'], ['Памятник Чаплину', 'https://www.vaud.ch/en/tourism/activites/charlie-chaplin-statue'], ['Парковка Place du Marché', 'https://parking.ch/en/parkings/vevey/parking-place-du-march']],
   },
   cluses: {
     kicker: 'Франция · Верхняя Савойя', title: 'Клюз и Сен-Сижимон', alt: 1010, img: 'cluses.jpg', place: 'sigismond',
@@ -745,25 +778,28 @@ const DAYS = [
   /* ---------- ДЕНЬ 1 ---------- */
   {
     n: 1, date: '2026-12-30', wd: 'среда', wdShort: 'ср', img: 'gruyeres.jpg',
-    title: 'Мангейм → Сен-Сижимон', sub: 'По автобану A5 до Базеля, через всю Швейцарию с остановкой в Грюйере, мимо Женевского озера в Верхнюю Савойю.',
-    km: 590, drive: '≈ 7 ч', sunset: '16:57',
-    route: ['mannheim', 'weil', 'gruyeres-p3', 'lidl-cluses', 'sigismond'],
-    profile: [{ n: 'Мангейм', alt: 97, lab: 1 }, { n: 'Базель', alt: 260 }, { n: 'Берн', alt: 540 }, { n: 'Грюйер', alt: 810, lab: 1 }, { n: 'Женева', alt: 375 }, { n: 'Клюз', alt: 485 }, { n: 'Сен-Сижимон', alt: 1010, lab: 1 }],
+    title: 'Мангейм → Сен-Сижимон', sub: 'По автобану A5 до Базеля, через всю Швейцарию: средневековый Грюйер, прогулка по набережной Женевского озера в Веве, вечером Верхняя Савойя.',
+    km: 594, drive: '≈ 7 ч 10 мин', sunset: '16:57',
+    route: ['mannheim', 'weil', 'gruyeres-p3', 'vevey-p', 'lidl-cluses', 'sigismond'],
+    profile: [{ n: 'Мангейм', alt: 97, lab: 1 }, { n: 'Базель', alt: 260 }, { n: 'Берн', alt: 540 }, { n: 'Грюйер', alt: 810, lab: 1 }, { n: 'Веве', alt: 375, lab: 1 }, { n: 'Клюз', alt: 485 }, { n: 'Сен-Сижимон', alt: 1010, lab: 1 }],
     alerts: [
-      { k: 'warn', h: 'Выезд в 07:15, а не в 08:00', t: 'До Сен-Сижимона 590 км, а не 520. При выезде в 08:00 вы поднимались бы по серпантину уже в темноте: закат в 16:57.' },
+      { k: 'warn', h: 'Выезд в 07:15, а не в 08:00', t: 'До Сен-Сижимона почти 600 км, а не 520. Даже с выездом в 07:15 на серпантин вы попадёте в сумерки: закат в 16:57, приезд около 17:30.' },
+      { k: 'info', h: 'Веве — остановка по обстановке', t: 'Если выезжаете из Грюйера позже 13:45 или навигатор показывает пробку у Женевы, проезжайте Веве мимо: тогда на серпантин вы попадёте ещё до темноты.' },
       { k: 'info', h: 'Виньетка Швейцарии', t: 'Электронная виньетка 2027 года стоит 40 CHF и привязана к номеру машины. Она действует с 1 декабря 2026 по 31 января 2028. Купите её заранее на via.admin.ch: штраф без виньетки 200 CHF.' },
     ],
     tl: [
       { t: '07:15', k: 'drive', title: 'Выезд из Мангейма по A5 на юг', d: 'Карлсруэ, Фрайбург, Базель. Сэндвичи и термосы собраны с вечера.', km: '255 км', dur: '2 ч 35 мин' },
       { t: '09:50', t2: '10:10', k: 'stop', ic: 'fuel', title: 'Заправка и пауза у Вайль-ам-Райн', d: 'Последний съезд в Германии. До 31 декабря здесь действует топливная скидка: бензин примерно на 12 центов дешевле швейцарского. Заправляйтесь вне автобана, полный бак.', place: 'weil' },
       { t: '10:15', k: 'drive', title: 'Граница у Базеля, дальше A2 → A1 → A12', d: 'Через Берн и Фрибур до съезда Bulle. В Швейцарии на автобане не больше 120 км/ч, камер много.', km: '160 км', dur: '2 ч' },
-      { t: '12:10', t2: '13:50', k: 'key', ic: 'castle', title: 'Грюйер: средневековый городок и пикник', d: 'Прогулка по Rue du Bourg, стены замка, вид на Молезон от церкви Сен-Теодюль. Обед из термоса на скамейке с панорамой.', place: 'gruyeres-p3', guide: 'gruyeres' },
-      { t: '13:50', k: 'drive', title: 'Мимо Женевского озера во Францию', d: 'A12 до Веве, вдоль озера через Лозанну к Женеве, граница Бардоннекс, платная A40 до Клюза. У Женевы возможен плотный поток.', km: '165 км', dur: '2 ч 05 мин' },
-      { t: '15:55', t2: '16:40', k: 'crit', title: 'Закупка в Lidl Cluses', d: 'Ужин, завтрак и бутерброды на завтрашний Монблан. Магазин работает до 19:30.', place: 'lidl-cluses', guide: 'cluses' },
-      { t: '16:40', k: 'drive', title: 'Подъём по серпантину в Сен-Сижимон', d: 'Десять километров вверх, последние минуты светлого времени.', km: '10 км', dur: '20–25 мин' },
-      { t: '17:05', k: 'stop', ic: 'house', title: 'Заселение, тартифлет на ужин, ранний отбой', d: 'Завтра Монблан: зарядите телефоны и приготовьте тёплые вещи.', place: 'sigismond' },
+      { t: '12:10', t2: '13:25', k: 'key', ic: 'castle', title: 'Грюйер: средневековый городок и пикник', d: 'Прогулка по Rue du Bourg, стены замка, вид на Молезон от церкви Сен-Теодюль. Обед из термоса на скамейке с панорамой.', place: 'gruyeres-p3', guide: 'gruyeres' },
+      { t: '13:25', k: 'drive', title: 'Вниз к Женевскому озеру', d: 'A12 через Шатель-Сен-Дени до съезда Vevey. На спуске озеро открывается целиком: виноградники Лаво, а за водой горы Франции.', km: '39 км', dur: '40 мин' },
+      { t: '14:05', t2: '14:40', k: 'stop', ic: 'utensils', title: 'Веве: вилка в озере и Чарли Чаплин', d: 'Полчаса размять ноги после четырёх часов в машине: восьмиметровая вилка стоит прямо в воде, рядом бронзовый Чаплин, через озеро видны Альпы.', place: 'vevey-p', guide: 'vevey' },
+      { t: '14:40', k: 'drive', title: 'Вдоль озера во Францию', d: 'A9 через Лозанну к Женеве, граница Бардоннекс, платная A40 до Клюза. У Женевы возможен плотный поток.', km: '129 км', dur: '1 ч 50 мин' },
+      { t: '16:30', t2: '17:05', k: 'crit', title: 'Закупка в Lidl Cluses', d: 'Ужин, завтрак и бутерброды на завтрашний Монблан. Магазин работает до 19:30.', place: 'lidl-cluses', guide: 'cluses' },
+      { t: '17:05', k: 'drive', title: 'Подъём по серпантину в Сен-Сижимон', d: 'Десять километров вверх, уже в сумерках: включите фары заранее и не торопитесь.', km: '10 км', dur: '20–25 мин' },
+      { t: '17:30', k: 'stop', ic: 'house', title: 'Заселение, тартифлет на ужин, ранний отбой', d: 'Завтра Монблан: зарядите телефоны и приготовьте тёплые вещи.', place: 'sigismond' },
     ],
-    guides: ['gruyeres', 'cluses'],
+    guides: ['gruyeres', 'vevey', 'cluses'],
     dinner: 'tartiflette',
   },
 
@@ -1103,7 +1139,7 @@ const SHOPPING = [
 /* Бюджет, чек-лист, ссылки, словарик, список исправлений. */
 const BUDGET = {
   chf: 1.085, // 1 CHF в евро, курс ЕЦБ на начало декабря 2026
-  kmBase: 589 + 211 + 27 + 120 + 138 + 730, // дни 1–5 и 7
+  kmBase: 594 + 211 + 27 + 120 + 138 + 730, // дни 1–5 и 7
   kmVariant: { a: 159, b: 228, c: 126 },
   tmb: 55.5,
   // A5 Курмайёр–Ивреа 23,50 + Ивреа–Pont-Saint-Martin туда-обратно 4,80 + Ивреа–Кьяссо ≈ 19 + A40 во Франции ≈ 8
@@ -1122,7 +1158,7 @@ const BUDGET = {
     museum: { name: 'музей: 18 €, ребёнок 6+ лет — 16 €', a: 18, k: 16 },
     combo: { name: 'музей и лифт: 23 €, ребёнок — 20 €', a: 23, k: 20 },
   },
-  parkBase: 12, // Грюйер 2 CHF, Беллинцона 3 CHF, Люцерн 6 CHF
+  parkBase: 14, // Грюйер 2 CHF, Веве 2 CHF, Беллинцона 3 CHF, Люцерн 6 CHF
   parkVariant: { a: 0, b: 0, c: 11 },
   defaults: {
     seniors: 2, kidUnder8: true, cons: 7.5, fuel: 1.92, vignette: true,
@@ -1526,7 +1562,7 @@ const FACTCHECK = [
         <div class="wrap relative pt-16 pb-8 sm:pt-28 sm:pb-12">
           <p class="eyebrow !text-amber">Семейное автопутешествие · 7 дней · 6 ночей</p>
           <h1 class="display text-[3.2rem] leading-[.95] sm:text-8xl mt-2">Новогодние<br>Альпы</h1>
-          <p class="mt-3 max-w-[52ch] text-white/90 text-lg">Из Мангейма через Грюйер и Монблан в долины Гран-Парадизо, обратно через Сен-Готард и Люцерн.</p>
+          <p class="mt-3 max-w-[52ch] text-white/90 text-lg">Из Мангейма через Грюйер, Женевское озеро и Монблан в долины Гран-Парадизо, обратно через Сен-Готард и Люцерн.</p>
           <div id="countdown" class="mt-6 flex flex-wrap items-end gap-x-5 gap-y-2" aria-live="off"></div>
           <dl class="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/15 rounded-2xl overflow-hidden text-center">
             ${[[`≈ ${km}`, 'километров'], ['4', 'страны: DE · CH · FR · IT'], ['3466 м', 'высшая точка, Пунта Хельброннер'], ['5', 'человек, 1 автомобиль']].map((s) => `<div class="bg-night/70 backdrop-blur px-2 py-3"><dt class="num text-3xl sm:text-4xl text-amber">${s[0]}</dt><dd class="text-xs sm:text-sm text-white/80">${s[1]}</dd></div>`).join('')}
@@ -1694,7 +1730,7 @@ const FACTCHECK = [
       ['Пиццерии', b.pizza * b.pizzaCost, `${b.pizza} × ≈ ${b.pizzaCost} € на пятерых`],
       ['Кофе и горячий шоколад', b.coffee * 6, `${b.coffee} €/день × 6`],
     ];
-    const park = [['Парковки', BUDGET.parkBase + BUDGET.parkVariant[v] + (sky ? 6 : 0), 'Грюйер, Skyway, Ивреа, Беллинцона, Люцерн']];
+    const park = [['Парковки', BUDGET.parkBase + BUDGET.parkVariant[v] + (sky ? 6 : 0), 'Грюйер, Веве, Skyway, Ивреа, Беллинцона, Люцерн']];
     const cats = [['Дорога', 'car', road], ['Подъёмники и билеты', 'ticket', tickets], ['Лыжи и прокат', 'snowflake', ski], ['Еда', 'utensils', food], ['Парковки', 'square-parking', park]];
     if (b.stay > 0) cats.push(['Жильё', 'bed-double', [['Жильё за 6 ночей', b.stay, 'ваша сумма']]]);
     const out = cats.map((c) => ({ name: c[0], ic: c[1], rows: c[2], sum: c[2].reduce((s, r) => s + r[1], 0) }));
