@@ -10,9 +10,6 @@ const WX_POINTS = {
   piamprato: ['Пьямпрато', 45.555, 7.574, 1550],
   bard: ['Бард', 45.608, 7.745, 400],
   ivrea: ['Ивреа', 45.468, 7.878, 253],
-  laris: ['Шампорше, Ларис', 45.609, 7.585, 1930],
-  pila: ['Пила', 45.687, 7.311, 1800],
-  aosta: ['Аоста', 45.738, 7.321, 583],
   turin: ['Турин', 45.069, 7.693, 239],
   planmaison: ['Plan Maison, Червиния', 45.942, 7.655, 2555],
   plateaurosa: ['Плато Роза', 45.936, 7.707, 3480],
@@ -26,7 +23,7 @@ const WX_DAYS = {
   3: ['piamprato', 'convento'],
   4: ['plateaurosa', 'planmaison', 'convento'],
   5: ['bard', 'ivrea'],
-  6: { a: ['laris', 'convento'], b: ['pila', 'aosta'], c: ['turin'] },
+  6: ['turin'],
   7: ['bellinzona', 'gotthard', 'luzern'],
 };
 // Коды погоды WMO → иконка и подпись
@@ -49,7 +46,7 @@ const PRIZES = {
   3: { img: 'prizes/day3.jpg', name: 'Козерожек на лыжах', who: 'козерог' },
   4: { img: 'prizes/day4.jpg', name: 'Лисёнок у Маттерхорна', who: 'лиса' },
   5: { img: 'prizes/day5.jpg', name: 'Ёжик — страж крепости', who: 'ёжик' },
-  6: { img: 'prizes/day6.jpg', name: 'Орлёнок-штурман', who: 'орёл' },
+  6: { img: 'prizes/day6.jpg', name: 'Орлёнок-киношник из Турина', who: 'орёл' },
   7: { img: 'prizes/day7.jpg', name: 'Медвежонок Телль', who: 'медведь' },
   grand: { img: 'prizes/grand.jpg', name: 'Вся команда «Новогодних Альп»', who: 'все звери' },
 };

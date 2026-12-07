@@ -113,8 +113,8 @@
   }
 
   /* ---------- Данные дня с учётом варианта ---------- */
+  // сценарии дня (variants) сейчас не используются, но механизм оставлен
   let variant = store.get('d6', 'a');
-  if (!DAYS[5].variants[variant]) variant = 'a';
   const dayData = (n) => { const d = DAYS[n - 1]; return d.variants ? Object.assign({}, d, d.variants[variant] || d.variants.a) : d; };
   const fmtDate = (iso) => { const [y, m, d] = iso.split('-'); return `${+d} ${['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'][+m - 1]}`; };
   const totalKm = () => DAYS.reduce((s, d) => s + dayData(d.n).km, 0);
@@ -179,7 +179,7 @@
 
   /* ---------- Этапы дня: навигация от точки до точки ---------- */
   const fmtMin = (m) => (m < 60 ? `${m} мин` : `${Math.floor(m / 60)} ч${m % 60 ? ' ' + String(m % 60).padStart(2, '0') + ' мин' : ''}`);
-  const routeKey = (n) => (n === 6 ? 'd6' + variant : 'd' + n);
+  const routeKey = (n) => (DAYS[n - 1].variants ? 'd' + n + variant : 'd' + n);
   function legsCard(n, d) {
     const key = routeKey(n);
     const legs = LEGS[key] || [];
@@ -447,8 +447,7 @@
     if (map) { map.remove(); map = null; }
     map = L.map(el, { scrollWheelZoom: false, tap: true }).setView([46.6, 7.8], 7);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
-    const variantKey = { a: 'd6a', b: 'd6b', c: 'd6c', d: 'd6d' }[variant];
-    DAYS.forEach((d, i) => { const key = d.n === 6 ? variantKey : 'd' + d.n; if (ROUTES[key]) L.polyline(decodePoly(ROUTES[key]), { color: DAY_COLORS[i], weight: 4, opacity: 0.85 }).bindTooltip(`День ${d.n}: ${dayData(d.n).title}`, { sticky: true }).addTo(map); });
+    DAYS.forEach((d, i) => { const key = routeKey(d.n); if (ROUTES[key]) L.polyline(decodePoly(ROUTES[key]), { color: DAY_COLORS[i], weight: 4, opacity: 0.85 }).bindTooltip(`День ${d.n}: ${dayData(d.n).title}`, { sticky: true }).addTo(map); });
     mapLayers = L.layerGroup().addTo(map);
     drawMarkers(true);
     setTimeout(() => map && map.invalidateSize(), 60);
@@ -503,17 +502,15 @@
 
   /* ---------- Бюджет ---------- */
   let bud = Object.assign({}, BUDGET.defaults, store.get('budget', {}));
-  if (!BUDGET.kmVariant[bud.variant]) bud.variant = variant;
   function budgetCalc(b) {
     const fx = BUDGET.chf;
     const adults = 4, sen = Math.min(b.seniors, adults), reg = adults - sen, kidFree = b.kidUnder8;
-    const v = b.variant;
-    const km = BUDGET.kmBase + BUDGET.kmVariant[v];
+    const km = BUDGET.kmBase;
     const road = [
       ['Топливо', (km / 100) * b.cons * b.fuel, `${km} км · ${b.cons} л/100 км · ${b.fuel.toFixed(2)} €/л`],
       ['Виньетка Швейцарии 2027', b.vignette ? 40 * fx : 0, b.vignette ? '40 CHF, привязана к номеру' : 'уже есть'],
       ['Тоннель Монблан, в одну сторону', BUDGET.tmb, 'легковой автомобиль, из Франции'],
-      ['Платные дороги Италии и Франции', BUDGET.tollBase + BUDGET.tollVariant[v], 'A5 Курмайёр–Ивреа 23,50 €, Ивреа–Шатийон 15 €, Ивреа–Кьяссо ≈ 19 €, A40 ≈ 8 €, выезды дня'],
+      ['Платные дороги Италии и Франции', BUDGET.tollBase, 'A5 Курмайёр–Ивреа 23,50 €, Ивреа–Шатийон 15 €, Ивреа–Кьяссо ≈ 19 €, A40 ≈ 8 €, выезды дня'],
     ];
     const cl = BUDGET.cerv[b.cervLift];
     const tickets = [
@@ -522,24 +519,14 @@
       ['Замок Грюйер внутри', b.gruyeres ? (reg * 13 + sen * 9 + (kidFree ? 0 : 5)) * fx : 0, b.gruyeres ? '13 CHF, 65+ — 9 CHF' : 'гуляем снаружи бесплатно'],
     ];
     const ski = [['Пьямпрато, 1 января', b.piamprato ? BUDGET.piamprato.kid + b.piamAdults * BUDGET.piamprato.a : 0, b.piamprato ? `ребёнок: лента и прокат; взрослых на лыжах: ${b.piamAdults}` : 'только санки']];
-    if (v === 'a') {
-      const sk = Math.min(b.skiers, adults);
-      ski.push(['Шампорше: ски-пассы', sk * BUDGET.champ.pass + (kidFree ? 0 : BUDGET.champ.kid), `${sk} взр. × ${BUDGET.champ.pass} € (праздничный тариф), ребёнок ${kidFree ? 'бесплатно' : BUDGET.champ.kid + ' €'}`]);
-      ski.push(['Шампорше: прокат', sk * BUDGET.champ.rentA + BUDGET.champ.rentK, 'оценка, уточнить на месте']);
-      ski.push(['Шампорше: гондола пешком', (adults - sk) * BUDGET.champ.ped, `${adults - sk} чел. × ≈ ${BUDGET.champ.ped} €`]);
-    } else if (v === 'b') {
-      tickets.push(['Канатка Аоста–Пила', adults * 8 + (kidFree ? 0 : 6), 'туда-обратно 8 €, до 8 лет бесплатно']);
-      tickets.push(['Аоста: римский театр', b.aostaTicket ? adults * 10 : 0, b.aostaTicket ? 'единый билет 10 €, до 18 бесплатно' : 'смотрим снаружи']);
-    } else {
-      const m = BUDGET.cinema[b.cinema];
-      tickets.push(['Турин: Музей кино', m ? adults * m.a + m.k : 0, m ? m.name : 'не идём']);
-    }
+    const m = BUDGET.cinema[b.cinema];
+    tickets.push(['Турин: Музей кино', m ? adults * m.a + m.k : 0, m ? m.name : 'не идём']);
     const food = [
       ['Супермаркеты', b.grocery * 7 + b.nye, `${b.grocery} €/день × 7 + новогодний стол ${b.nye} €`],
       ['Пиццерии', b.pizza * b.pizzaCost, `${b.pizza} × ≈ ${b.pizzaCost} € на пятерых`],
       ['Кофе и горячий шоколад', b.coffee * 6, `${b.coffee} €/день × 6`],
     ];
-    const park = [['Парковки', BUDGET.parkBase + BUDGET.parkVariant[v], 'Грюйер, Веве, Шамони, Червиния, Ивреа, Беллинцона, Люцерн' + ({ c: ', Турин' }[v] || '')]];
+    const park = [['Парковки', BUDGET.parkBase, 'Грюйер, Веве, Шамони, Червиния, Ивреа, Турин, Беллинцона, Люцерн']];
     const cats = [['Дорога', 'car', road], ['Подъёмники и билеты', 'ticket', tickets], ['Лыжи и прокат', 'snowflake', ski], ['Еда', 'utensils', food], ['Парковки', 'square-parking', park]];
     if (b.stay > 0) cats.push(['Жильё', 'bed-double', [['Жильё за 6 ночей', b.stay, 'ваша сумма']]]);
     const out = cats.map((c) => ({ name: c[0], ic: c[1], rows: c[2], sum: c[2].reduce((s, r) => s + r[1], 0) }));
@@ -566,15 +553,12 @@
       ${sectionHead('Считаем заранее', 'Калькулятор бюджета', 'Меняйте переключатели: итог на пятерых и на одного пересчитывается сразу. Оценочные суммы отмечены знаком ≈.')}
       <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] items-start">
         <div class="grid gap-4 min-w-0">
-          ${group('Состав', 'users', seg('seniors', 'Сколько взрослых старше 65 лет', [[0, 'никого'], [1, 'один'], [2, 'двое']]) + sw('kidUnder8', 'Дочке меньше 8 лет', 'бесплатно на канатках в Червинии, Шампорше и Пиле; нужен паспорт'))}
+          ${group('Состав', 'users', seg('seniors', 'Сколько взрослых старше 65 лет', [[0, 'никого'], [1, 'один'], [2, 'двое']]) + sw('kidUnder8', 'Дочке меньше 8 лет', 'бесплатно на канатке в Червинии; нужен паспорт'))}
           ${group('Дорога', 'car', num('cons', 'Расход топлива', 'л/100 км', 0.1, 3, 20) + num('fuel', 'Цена топлива', '€/л', 0.01, 1, 3) + sw('vignette', 'Покупаем виньетку Швейцарии 2027', 'виньетка 2026 года тоже действует до 31 января 2027'))}
           ${group('2 января: канатка в Червинии', 'cable-car', seg('cervLift', 'Куда поднимаемся', [['none', 'не поднимаемся'], ['pm', 'Plan Maison, 2555 м'], ['pr', 'Plateau Rosà, 3480 м']]))}
           ${group('Билеты', 'ticket', sw('bard', 'Музеи крепости Форте-ди-Бард', BUDGET.bard.name) + sw('gruyeres', 'Заходим внутрь замка Грюйер', 'в плане только бесплатная прогулка снаружи'))}
           ${group('1 января: Пьямпрато', 'snowflake', sw('piamprato', 'Дочка катается на учебной ленте', 'лента Baby Park и прокат') + seg('piamAdults', 'Взрослых на лыжах', [[0, '0'], [1, '1'], [2, '2']]))}
-          ${group('4 января: сценарий дня', 'split', seg('variant', 'Куда едем', [['a', 'А · Шампорше'], ['b', 'Б · Аоста и Пила'], ['c', 'В · Турин']])
-            + (bud.variant === 'a' ? seg('skiers', 'Сколько взрослых катается', [[1, '1'], [2, '2'], [3, '3'], [4, '4']]) : '')
-            + (bud.variant === 'b' ? sw('aostaTicket', 'Берём билет в римский театр', 'единый билет «Aosta archeologica», 10 €') : '')
-            + (bud.variant === 'c' ? seg('cinema', 'Музей кино в Моле-Антонеллиана', [['none', 'не идём'], ['museum', 'музей'], ['combo', 'музей и лифт']]) : ''))}
+          ${group('4 января: Турин', 'clapperboard', seg('cinema', 'Музей кино в Моле-Антонеллиана', [['none', 'не идём'], ['museum', 'музей'], ['combo', 'музей и лифт']]))}
           ${group('Еда', 'utensils', num('grocery', 'Продукты на день', '€', 5, 0, 300) + num('nye', 'Надбавка на новогодний стол', '€', 5, 0, 500) + seg('pizza', 'Походов в пиццерию', [[0, '0'], [1, '1'], [2, '2']]) + num('pizzaCost', 'Чек в пиццерии на пятерых', '€', 5, 0, 300) + num('coffee', 'Кофе и шоколад в барах', '€/день', 1, 0, 100))}
           ${group('Жильё', 'bed-double', num('stay', 'Если хотите учесть жильё', '€', 10, 0, 10000))}
           <button type="button" class="btn btn-ghost justify-self-start" data-b-reset>${icon('rotate-ccw')}Сбросить к значениям по умолчанию</button>
@@ -725,6 +709,5 @@
     store.set('theme', next);
   });
 
-  bud.variant = variant;
   render(false);
 })();
