@@ -112,7 +112,7 @@ const SHOPPING = [
     ],
   },
   {
-    id: 'bennet', when: '31 декабря, 15:00–16:00', title: 'Bennet, Кастелламонте', sub: 'Новогодний стол и всё на 1 и 2 января.', place: 'bennet',
+    id: 'bennet', when: '31 декабря, 14:30–15:30', title: 'Bennet, Кастелламонте', sub: 'Новогодний стол и всё на 1 и 2 января.', place: 'bennet',
     crit: 'Магазин закрывается в 19:00, а 1 января в Италии не работает ничего. Купить нужно всё на два с половиной дня.',
     groups: [
       { name: 'Новогодний стол', items: [{ id: 'b1', t: 'Toma Piemontese и Fontina DOP', q: 'по 300 г', crit: 1 }, { id: 'b2', t: 'Prosciutto crudo, salame', q: 'по 150 г' }, { id: 'b3', t: 'Grissini, оливки, giardiniera' }, { id: 'b4', t: 'Agnolotti del plin, свежие', q: '1 кг', crit: 1 }, { id: 'b5', t: 'Шалфей, сливочное масло', q: '250 г масла' }, { id: 'b6', t: 'Grana Padano тёртый', q: '200 г' }, { id: 'b7', t: 'Cotechino precotto и чечевица', q: '1 шт. и 2 банки' }, { id: 'b8', t: 'Panettone', q: '1 большой', crit: 1 }, { id: 'b9', t: 'Mascarpone и сливки', q: '250 г и 200 мл' }, { id: 'b10', t: 'Asti Spumante, сок для дочки', crit: 1 }, { id: 'b11', t: 'Готовые блюда из отдела gastronomia, если есть' }] },

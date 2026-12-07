@@ -1,17 +1,12 @@
 /* Бюджет, чек-лист, ссылки, словарик. */
 const BUDGET = {
   chf: 1.085, // 1 CHF в евро, курс ЕЦБ на начало декабря 2026
-  kmBase: 594 + 211 + 27 + 120 + 138 + 730, // дни 1–5 и 7
-  kmVariant: { a: 159, b: 228, c: 126, d: 221 },
+  kmBase: 594 + 215 + 27 + 221 + 138 + 730, // дни 1–5 и 7
+  kmVariant: { a: 159, b: 228, c: 126 },
   tmb: 55.5,
-  // A5 Курмайёр–Ивреа 23,50 + Ивреа–Pont-Saint-Martin туда-обратно 4,80 + Ивреа–Кьяссо ≈ 19 + A40 во Франции ≈ 8
-  tollBase: 23.5 + 4.8 + 19 + 8,
-  tollVariant: { a: 4.8, b: 24.8, c: 0, d: 15 }, // Г: Ивреа–Шатийон 7,50 € в одну сторону
-  skyway: {
-    none: null,
-    pav: { name: 'до Pavillon, 28 € онлайн', a: 28, s: 24.6, k: 19.6 },
-    top: { name: 'до вершины, 64 € онлайн, 65+ — 56,30 €', a: 64, s: 56.3, k: 44.8 },
-  },
+  // A5 Курмайёр–Ивреа 23,50 + Ивреа–Шатийон туда-обратно 15 + Ивреа–Pont-Saint-Martin туда-обратно 4,80 + Ивреа–Кьяссо ≈ 19 + A40 во Франции ≈ 8
+  tollBase: 23.5 + 15 + 4.8 + 19 + 8,
+  tollVariant: { a: 4.8, b: 24.8, c: 0 },
   bard: { name: 'билет 15 €, 65+ — 12 €, до 18 лет бесплатно', a: 15, s: 12, k: 0 },
   piamprato: { kid: 17, a: 30 }, // ребёнок: лента 5 + прокат ≈ 12; взрослый: билет 10 + прокат ≈ 20
   champ: { pass: 36, kid: 13, rentA: 30, rentK: 18, ped: 18 },
@@ -20,8 +15,8 @@ const BUDGET = {
     museum: { name: 'музей: 18 €, ребёнок 6+ лет — 16 €', a: 18, k: 16 },
     combo: { name: 'музей и лифт: 23 €, ребёнок — 20 €', a: 23, k: 20 },
   },
-  parkBase: 14, // Грюйер 2 CHF, Веве 2 CHF, Беллинцона 3 CHF, Люцерн 6 CHF
-  parkVariant: { a: 0, b: 0, c: 11, d: 10 },
+  parkBase: 29, // Грюйер 2 CHF, Веве 2 CHF, Шамони ≈ 5 €, Червиния 10 €, Беллинцона 3 CHF, Люцерн 6 CHF
+  parkVariant: { a: 0, b: 0, c: 11 },
   cerv: {
     none: null,
     pm: { name: 'Plan Maison туда-обратно: 20 €, 65+ 17,50 €, ребёнок 10 €', a: 20, s: 17.5, k: 10 },
@@ -29,7 +24,7 @@ const BUDGET = {
   },
   defaults: {
     seniors: 2, kidUnder8: true, cons: 7.5, fuel: 1.92, vignette: true,
-    skyway: 'top', skyN: 4, bard: true, gruyeres: false,
+    bard: true, gruyeres: false,
     piamprato: true, piamAdults: 0, variant: 'a', skiers: 2, aostaTicket: false, cinema: 'museum', cervLift: 'pm',
     grocery: 55, nye: 60, pizza: 1, pizzaCost: 75, coffee: 10, stay: 0,
   },
@@ -38,7 +33,7 @@ const BUDGET = {
 const CHECKLIST = [
   {
     name: 'Документы и страховки', items: [
-      { id: 'c-pass', t: 'Паспорта на всех пятерых', d: 'По паспорту дочка бесплатно едет на Skyway и в Шампорше, старшие получают скидку 65+.', crit: 1 },
+      { id: 'c-pass', t: 'Паспорта на всех пятерых', d: 'По паспорту дочка бесплатно едет на канатке в Червинии и в Шампорше, старшие получают скидку 65+.', crit: 1 },
       { id: 'c-vign', t: 'Электронная виньетка Швейцарии', d: 'via.admin.ch, 40 CHF, привязана к номеру машины. Подойдёт и виньетка 2026 года: она действует до 31 января 2027.', crit: 1 },
       { id: 'c-haft', t: 'Полис Privathaftpflicht в телефоне и письмо от страховой', d: 'В Италии лыжникам обязательна страховка ответственности. Попросите страховую подтвердить по-английски, что полис покрывает лыжи. Если не подтвердят, дневную страховку продают в кассе.' },
       { id: 'c-car', t: 'Документы на машину, зелёная карта, права' },
@@ -56,9 +51,7 @@ const CHECKLIST = [
   },
   {
     name: 'Билеты и звонки', items: [
-      { id: 'c-sky', t: 'Skyway: купить билеты онлайн', d: 'Время подъёма бронируется не позже чем за час. Удобно сделать это 31 декабря после тоннеля.' },
       { id: 'c-neve', t: 'Pianeta Neve: узнать, открыт ли склон 1 января', d: 'Веб-камера на pngp.it и телефоны 349 758 8764, 347 871 8345.' },
-      { id: 'c-sciat', t: 'Lo Sciatore: позвонить утром 2 января', d: '347 960 1880' },
       { id: 'c-adamo', t: 'Пиццерия Da Adamo: уточнить воскресный вечер', d: '+39 347 691 6227' },
       { id: 'c-cinema', t: 'Для варианта «Турин»: билеты на лифт Моле онлайн накануне' },
     ],
@@ -79,7 +72,7 @@ const CHECKLIST = [
   },
   {
     name: 'Одежда', items: [
-      { id: 'c-warm', t: 'Тёплая одежда на −15…−20 °C для высоты 3466 м', d: 'Термобельё, пуховик, шапка, варежки, шарф или бафф.' },
+      { id: 'c-warm', t: 'Тёплая одежда на −15 °C и ветер для высоты 2555 м', d: 'Термобельё, пуховик, шапка, варежки, шарф или бафф.' },
       { id: 'c-glasses', t: 'Солнцезащитные очки и крем с SPF 50', d: 'На снегу и на высоте солнце обжигает даже в декабре.' },
       { id: 'c-boots', t: 'Нескользящая обувь, ледоступы для старших' },
       { id: 'c-ski', t: 'Лыжные штаны и перчатки для дочки, сменные варежки' },
@@ -98,7 +91,7 @@ const LINKS = [
   },
   {
     name: 'Веб-камеры', items: [
-      { k: 'cam', t: 'Skyway: вершина и Pavillon', s: 'Проверяем утром 31 декабря', u: 'https://www.montebianco.com/en/panoramic-webcam-and-weather' },
+      { k: 'cam', t: 'Червиния: Plan Maison и Маттерхорн', s: 'Проверяем утром 2 января', u: 'https://cervinia.panomax.com/matterhorn' },
       { k: 'cam', t: 'Пьямпрато', s: 'Снег на склоне Pianeta Neve', u: 'https://www.pngp.it/webcam/piamprato-valprato-soana' },
       { k: 'cam', t: 'Ронко-Канавезе', s: 'Погода у дома', u: 'https://www.pngp.it/webcam/ronco-canavese' },
       { k: 'cam', t: 'Черезоле-Реале', s: 'Озеро и вершины Леванне', u: 'https://www.pngp.it/webcam/ceresole-reale' },
@@ -117,7 +110,7 @@ const LINKS = [
   },
   {
     name: 'Билеты и расписания', items: [
-      { k: 'web', t: 'Skyway Monte Bianco', s: 'Билеты и бронь времени', u: 'https://www.montebianco.com/en' },
+      { k: 'web', t: 'Канатки Червинии', s: 'Тарифы и правила билетов', u: 'https://cervinia.it/en/note-e-regolamento-di-biglietteria' },
       { k: 'web', t: 'Форте-ди-Бард', s: 'Часы и цены', u: 'https://www.fortedibard.it/en/useful-information/' },
       { k: 'web', t: 'Pianeta Neve, Пьямпрато', s: 'Сайт станции', u: 'https://www.pianeta-neve.it' },
       { k: 'web', t: 'Шампорше', s: 'Monterosa Ski: расписание и цены', u: 'https://monterosaski.eu/en/schedules-champorcher-19409' },

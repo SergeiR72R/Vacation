@@ -114,6 +114,7 @@
 
   /* ---------- Данные дня с учётом варианта ---------- */
   let variant = store.get('d6', 'a');
+  if (!DAYS[5].variants[variant]) variant = 'a';
   const dayData = (n) => { const d = DAYS[n - 1]; return d.variants ? Object.assign({}, d, d.variants[variant] || d.variants.a) : d; };
   const fmtDate = (iso) => { const [y, m, d] = iso.split('-'); return `${+d} ${['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'][+m - 1]}`; };
   const totalKm = () => DAYS.reduce((s, d) => s + dayData(d.n).km, 0);
@@ -256,8 +257,10 @@
   function quizList(n) {
     const q = (KIDS[n] || {}).quiz;
     if (!q) return [];
-    if (Array.isArray(q)) return q.map((x, i) => [`d${n}:${i}`, x]);
-    return [...(q[variant] || []).map((x, i) => [`d${n}${variant}:${i}`, x]), ...(q.all || []).map((x, i) => [`d${n}all:${i}`, x])];
+    // id привязан к тексту вопроса: если вопрос поменяется, старый ответ к нему не прилипнет
+    const qid = (pre, x) => `d${n}${pre}:${[...x.q].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36)}`;
+    if (Array.isArray(q)) return q.map((x) => [qid('', x), x]);
+    return [...(q[variant] || []).map((x) => [qid(variant, x), x]), ...(q.all || []).map((x) => [qid('all', x), x])];
   }
   function shuffleIdx(seed, len) {
     let h = 7;
@@ -378,7 +381,7 @@
         ${nowCard()}
         <div class="grid gap-2 mb-8">${TRIP.alerts.map(note).join('')}</div>
 
-        ${sectionHead('От 97 до 3466 метров', 'Высотный профиль поездки', 'Линия проходит через все остановки маршрута, подписана высшая точка каждого дня. Нажмите на день, чтобы открыть его план.')}
+        ${sectionHead(`От ${Math.min(...pts.map((p) => p.alt))} до ${Math.max(...pts.map((p) => p.alt))} метров`, 'Высотный профиль поездки', 'Линия проходит через все остановки маршрута, подписана высшая точка каждого дня. Нажмите на день, чтобы открыть его план.')}
         <div class="card p-3 sm:p-4 mb-10">${profileSvg(pts, { days: true, w: availW(12), id: 'trip', label: 'Высотный профиль всей поездки по дням' })}</div>
 
         ${sectionHead('Маршрут', 'Семь дней по порядку')}
@@ -500,6 +503,7 @@
 
   /* ---------- Бюджет ---------- */
   let bud = Object.assign({}, BUDGET.defaults, store.get('budget', {}));
+  if (!BUDGET.kmVariant[bud.variant]) bud.variant = variant;
   function budgetCalc(b) {
     const fx = BUDGET.chf;
     const adults = 4, sen = Math.min(b.seniors, adults), reg = adults - sen, kidFree = b.kidUnder8;
@@ -509,12 +513,11 @@
       ['Топливо', (km / 100) * b.cons * b.fuel, `${km} км · ${b.cons} л/100 км · ${b.fuel.toFixed(2)} €/л`],
       ['Виньетка Швейцарии 2027', b.vignette ? 40 * fx : 0, b.vignette ? '40 CHF, привязана к номеру' : 'уже есть'],
       ['Тоннель Монблан, в одну сторону', BUDGET.tmb, 'легковой автомобиль, из Франции'],
-      ['Платные дороги Италии и Франции', BUDGET.tollBase + BUDGET.tollVariant[v], 'A5 Курмайёр–Ивреа 23,50 €, Ивреа–Кьяссо ≈ 19 €, A40 ≈ 8 €, выезды дня'],
+      ['Платные дороги Италии и Франции', BUDGET.tollBase + BUDGET.tollVariant[v], 'A5 Курмайёр–Ивреа 23,50 €, Ивреа–Шатийон 15 €, Ивреа–Кьяссо ≈ 19 €, A40 ≈ 8 €, выезды дня'],
     ];
-    const sky = BUDGET.skyway[b.skyway];
-    const skyN = Math.min(b.skyN, adults), skySen = Math.min(sen, skyN);
+    const cl = BUDGET.cerv[b.cervLift];
     const tickets = [
-      ['Skyway Monte Bianco', sky ? (skyN - skySen) * sky.a + skySen * sky.s + (kidFree ? 0 : sky.k) : 0, sky ? `${sky.name}: ${skyN} взр., ребёнок ${kidFree ? 'бесплатно' : sky.k + ' €'}` : 'не едем'],
+      ['Червиния: канатка, 2 января', cl ? reg * cl.a + sen * cl.s + (kidFree ? 0 : cl.k) : 0, cl ? cl.name + (kidFree ? ', дочка бесплатно' : '') : 'смотрим из посёлка'],
       ['Крепость Форте-ди-Бард', b.bard ? reg * BUDGET.bard.a + sen * BUDGET.bard.s + BUDGET.bard.k : 0, b.bard ? BUDGET.bard.name : 'только бесплатные дворы'],
       ['Замок Грюйер внутри', b.gruyeres ? (reg * 13 + sen * 9 + (kidFree ? 0 : 5)) * fx : 0, b.gruyeres ? '13 CHF, 65+ — 9 CHF' : 'гуляем снаружи бесплатно'],
     ];
@@ -527,9 +530,6 @@
     } else if (v === 'b') {
       tickets.push(['Канатка Аоста–Пила', adults * 8 + (kidFree ? 0 : 6), 'туда-обратно 8 €, до 8 лет бесплатно']);
       tickets.push(['Аоста: римский театр', b.aostaTicket ? adults * 10 : 0, b.aostaTicket ? 'единый билет 10 €, до 18 бесплатно' : 'смотрим снаружи']);
-    } else if (v === 'd') {
-      const cl = BUDGET.cerv[b.cervLift];
-      tickets.push(['Червиния: канатка', cl ? reg * cl.a + sen * cl.s + (kidFree ? 0 : cl.k) : 0, cl ? cl.name + (kidFree ? ', дочка бесплатно' : '') : 'смотрим из посёлка']);
     } else {
       const m = BUDGET.cinema[b.cinema];
       tickets.push(['Турин: Музей кино', m ? adults * m.a + m.k : 0, m ? m.name : 'не идём']);
@@ -539,7 +539,7 @@
       ['Пиццерии', b.pizza * b.pizzaCost, `${b.pizza} × ≈ ${b.pizzaCost} € на пятерых`],
       ['Кофе и горячий шоколад', b.coffee * 6, `${b.coffee} €/день × 6`],
     ];
-    const park = [['Парковки', BUDGET.parkBase + BUDGET.parkVariant[v] + (sky ? 6 : 0), 'Грюйер, Веве, Skyway, Ивреа, Беллинцона, Люцерн' + ({ c: ', Турин', d: ', Червиния' }[v] || '')]];
+    const park = [['Парковки', BUDGET.parkBase + BUDGET.parkVariant[v], 'Грюйер, Веве, Шамони, Червиния, Ивреа, Беллинцона, Люцерн' + ({ c: ', Турин' }[v] || '')]];
     const cats = [['Дорога', 'car', road], ['Подъёмники и билеты', 'ticket', tickets], ['Лыжи и прокат', 'snowflake', ski], ['Еда', 'utensils', food], ['Парковки', 'square-parking', park]];
     if (b.stay > 0) cats.push(['Жильё', 'bed-double', [['Жильё за 6 ночей', b.stay, 'ваша сумма']]]);
     const out = cats.map((c) => ({ name: c[0], ic: c[1], rows: c[2], sum: c[2].reduce((s, r) => s + r[1], 0) }));
@@ -566,15 +566,14 @@
       ${sectionHead('Считаем заранее', 'Калькулятор бюджета', 'Меняйте переключатели: итог на пятерых и на одного пересчитывается сразу. Оценочные суммы отмечены знаком ≈.')}
       <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] items-start">
         <div class="grid gap-4 min-w-0">
-          ${group('Состав', 'users', seg('seniors', 'Сколько взрослых старше 65 лет', [[0, 'никого'], [1, 'один'], [2, 'двое']]) + sw('kidUnder8', 'Дочке меньше 8 лет', 'бесплатно на Skyway, в Шампорше и на канатках в Пилу и Червинии; нужен паспорт'))}
+          ${group('Состав', 'users', seg('seniors', 'Сколько взрослых старше 65 лет', [[0, 'никого'], [1, 'один'], [2, 'двое']]) + sw('kidUnder8', 'Дочке меньше 8 лет', 'бесплатно на канатках в Червинии, Шампорше и Пиле; нужен паспорт'))}
           ${group('Дорога', 'car', num('cons', 'Расход топлива', 'л/100 км', 0.1, 3, 20) + num('fuel', 'Цена топлива', '€/л', 0.01, 1, 3) + sw('vignette', 'Покупаем виньетку Швейцарии 2027', 'виньетка 2026 года тоже действует до 31 января 2027'))}
-          ${group('31 декабря: Skyway Monte Bianco', 'cable-car', seg('skyway', 'Куда поднимаемся', [['none', 'не едем'], ['pav', 'Pavillon, 2173 м'], ['top', 'Пунта Хельброннер, 3466 м']]) + seg('skyN', 'Сколько взрослых едет', [[2, '2'], [3, '3'], [4, '4']]))}
+          ${group('2 января: канатка в Червинии', 'cable-car', seg('cervLift', 'Куда поднимаемся', [['none', 'не поднимаемся'], ['pm', 'Plan Maison, 2555 м'], ['pr', 'Plateau Rosà, 3480 м']]))}
           ${group('Билеты', 'ticket', sw('bard', 'Музеи крепости Форте-ди-Бард', BUDGET.bard.name) + sw('gruyeres', 'Заходим внутрь замка Грюйер', 'в плане только бесплатная прогулка снаружи'))}
           ${group('1 января: Пьямпрато', 'snowflake', sw('piamprato', 'Дочка катается на учебной ленте', 'лента Baby Park и прокат') + seg('piamAdults', 'Взрослых на лыжах', [[0, '0'], [1, '1'], [2, '2']]))}
-          ${group('4 января: сценарий дня', 'split', seg('variant', 'Куда едем', [['a', 'А · Шампорше'], ['b', 'Б · Аоста и Пила'], ['c', 'В · Турин'], ['d', 'Г · Маттерхорн']])
+          ${group('4 января: сценарий дня', 'split', seg('variant', 'Куда едем', [['a', 'А · Шампорше'], ['b', 'Б · Аоста и Пила'], ['c', 'В · Турин']])
             + (bud.variant === 'a' ? seg('skiers', 'Сколько взрослых катается', [[1, '1'], [2, '2'], [3, '3'], [4, '4']]) : '')
             + (bud.variant === 'b' ? sw('aostaTicket', 'Берём билет в римский театр', 'единый билет «Aosta archeologica», 10 €') : '')
-            + (bud.variant === 'd' ? seg('cervLift', 'Канатка в Червинии', [['none', 'не поднимаемся'], ['pm', 'Plan Maison, 2555 м'], ['pr', 'Plateau Rosà, 3480 м']]) : '')
             + (bud.variant === 'c' ? seg('cinema', 'Музей кино в Моле-Антонеллиана', [['none', 'не идём'], ['museum', 'музей'], ['combo', 'музей и лифт']]) : ''))}
           ${group('Еда', 'utensils', num('grocery', 'Продукты на день', '€', 5, 0, 300) + num('nye', 'Надбавка на новогодний стол', '€', 5, 0, 500) + seg('pizza', 'Походов в пиццерию', [[0, '0'], [1, '1'], [2, '2']]) + num('pizzaCost', 'Чек в пиццерии на пятерых', '€', 5, 0, 300) + num('coffee', 'Кофе и шоколад в барах', '€/день', 1, 0, 100))}
           ${group('Жильё', 'bed-double', num('stay', 'Если хотите учесть жильё', '€', 10, 0, 10000))}

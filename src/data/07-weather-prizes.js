@@ -4,11 +4,10 @@ const WX_POINTS = {
   gruyeres: ['Грюйер', 46.584, 7.082, 810],
   vevey: ['Веве', 46.458, 6.846, 380],
   sigismond: ['Сен-Сижимон', 46.08, 6.6, 1010],
-  helbronner: ['Пунта Хельброннер', 45.846, 6.932, 3466],
+  chamonix: ['Шамони', 45.923, 6.87, 1035],
   courmayeur: ['Курмайёр', 45.79, 6.97, 1220],
   convento: ['Долина Соана', 45.49, 7.53, 910],
   piamprato: ['Пьямпрато', 45.555, 7.574, 1550],
-  ceresole: ['Черезоле-Реале', 45.433, 7.232, 1620],
   bard: ['Бард', 45.608, 7.745, 400],
   ivrea: ['Ивреа', 45.468, 7.878, 253],
   laris: ['Шампорше, Ларис', 45.609, 7.585, 1930],
@@ -22,11 +21,11 @@ const WX_POINTS = {
 };
 const WX_DAYS = {
   1: ['gruyeres', 'vevey', 'sigismond'],
-  2: ['helbronner', 'courmayeur', 'convento'],
+  2: ['chamonix', 'courmayeur', 'convento'],
   3: ['piamprato', 'convento'],
-  4: ['ceresole', 'convento'],
+  4: ['planmaison', 'convento'],
   5: ['bard', 'ivrea'],
-  6: { a: ['laris', 'convento'], b: ['pila', 'aosta'], c: ['turin'], d: ['planmaison', 'convento'] },
+  6: { a: ['laris', 'convento'], b: ['pila', 'aosta'], c: ['turin'] },
   7: ['bellinzona', 'gotthard', 'luzern'],
 };
 // Коды погоды WMO → иконка и подпись
@@ -41,13 +40,13 @@ const WX_CODES = [
   [[95, 96, 99], { ic: 'cloud-lightning', t: 'гроза' }],
 ];
 
-/* Призы: картинка-зверушка за каждый день без ошибок и главный приз за все семь.
+/* Призы: картинка-зверушка за день, где верна хотя бы половина ответов, и главный приз за все семь.
    Файлы кладём в img/prizes/; пока файла нет, показывается заглушка. */
 const PRIZES = {
   1: { img: 'prizes/day1.jpg', name: 'Журавлик-рыцарь из Грюйера', who: 'журавль' },
-  2: { img: 'prizes/day2.jpg', name: 'Сурок-покоритель Монблана', who: 'сурок' },
+  2: { img: 'prizes/day2.jpg', name: 'Сурок-альпинист из Шамони', who: 'сурок' },
   3: { img: 'prizes/day3.jpg', name: 'Козерожек на лыжах', who: 'козерог' },
-  4: { img: 'prizes/day4.jpg', name: 'Лисёнок у ледяного озера', who: 'лиса' },
+  4: { img: 'prizes/day4.jpg', name: 'Лисёнок у Маттерхорна', who: 'лиса' },
   5: { img: 'prizes/day5.jpg', name: 'Ёжик — страж крепости', who: 'ёжик' },
   6: { img: 'prizes/day6.jpg', name: 'Орлёнок-штурман', who: 'орёл' },
   7: { img: 'prizes/day7.jpg', name: 'Медвежонок Телль', who: 'медведь' },

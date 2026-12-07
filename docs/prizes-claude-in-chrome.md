@@ -39,10 +39,10 @@ Cute children's picture-book sticker illustration. Soft gouache and watercolor t
 Scene: a little grey crane chick dressed as a tiny medieval knight with a small round shield showing a crane, holding a giant silver fork like a lance, a round wheel of Swiss cheese at its feet, a fairy-tale hilltop castle with one cobbled street behind it and snowy foothills.
 ```
 
-**day2 — Сурок-покоритель Монблана**
+**day2 — Сурок-альпинист из Шамони**
 
 ```
-Scene: a chubby Alpine marmot in a puffy amber down jacket and a knitted hat, waving from a round glass rotating cable car cabin high above white glaciers and the snowy dome of Mont Blanc, holding a sparkler, small New Year fireworks in a deep blue evening sky.
+Scene: a chubby Alpine marmot dressed as an old-time mountaineer, with a coiled rope, a wooden ice axe and a puffy amber down jacket, standing in a snowy Alpine town square with a bronze statue behind it, the huge white dome of Mont Blanc towering over the town, holding a sparkler, small New Year fireworks in a deep blue evening sky.
 ```
 
 **day3 — Козерожек на лыжах**
@@ -51,10 +51,10 @@ Scene: a chubby Alpine marmot in a puffy amber down jacket and a knitted hat, wa
 Scene: a baby Alpine ibex with small curved horns, wearing a red ski helmet and goggles, happily skiing down a gentle snowy slope next to a wooden sled, a tiny stone village with grey slate roofs and larch trees behind.
 ```
 
-**day4 — Лисёнок у ледяного озера**
+**day4 — Лисёнок у Маттерхорна**
 
 ```
-Scene: a little red fox cub in a striped scarf, holding a thermos and binoculars, sitting on a snowy rock beside a frozen turquoise mountain lake surrounded by snowy peaks, a small frozen waterfall on the side.
+Scene: a little red fox cub in a striped scarf, holding a thermos and binoculars, waving from a red cable car cabin high above snowy slopes, the sharp pointed pyramid of the Matterhorn right behind it.
 ```
 
 **day5 — Ёжик, страж крепости**
@@ -66,7 +66,7 @@ Scene: a small hedgehog wearing a shiny knight helmet, proudly guarding a huge s
 **day6 — Орлёнок-штурман**
 
 ```
-Scene: a fluffy golden eagle chick as a navigator, with a paper map and a brass compass, sitting on a wooden signpost with four arrows decorated with tiny pictures of skis, a cable car, a Roman arch and a tall city tower, the sharp pointed peak of the Matterhorn behind.
+Scene: a fluffy golden eagle chick as a navigator, with a paper map and a brass compass, sitting on a wooden signpost with three arrows decorated with tiny pictures of skis, a Roman arch and a tall city tower, snowy Alpine peaks behind.
 ```
 
 **day7 — Медвежонок Телль**
@@ -78,5 +78,5 @@ Scene: a brown bear cub dressed as William Tell, with a green hat with a feather
 **grand — Вся команда «Новогодних Альп»**
 
 ```
-Scene: a cheerful group of seven animal friends riding together in a small blue family car with skis on the roof, on a winding snowy Alpine road: a crane chick in a knight helmet, a marmot in an amber down jacket, a baby ibex in a red ski helmet, a fox cub in a striped scarf, a hedgehog in a knight helmet, a golden eagle chick with a map and a bear cub with an apple on its head. Confetti and little stars around. This one may have a soft snowy landscape instead of a plain background.
+Scene: a cheerful group of seven animal friends riding together in a small blue family car with skis on the roof, on a winding snowy Alpine road: a crane chick in a knight helmet, a marmot mountaineer with a rope, a baby ibex in a red ski helmet, a fox cub in a striped scarf in front of the Matterhorn, a hedgehog in a knight helmet, a golden eagle chick with a map and a bear cub with an apple on its head. Confetti and little stars around. This one may have a soft snowy landscape instead of a plain background.
 ```
