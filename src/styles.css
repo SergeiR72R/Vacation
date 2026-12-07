@@ -185,6 +185,30 @@
   .leaflet-popup-content a.btn { color: #fff; margin-top: .45rem; }
   figure.photo.noimg { display: none; }
 
+
+/* Викторина и призы */
+.qz { border: 2px solid rgb(var(--c-line)); background: rgb(var(--c-surface)); border-radius: .7rem; padding: .55rem .75rem; text-align: left; font-weight: 600; line-height: 1.25; min-height: 2.75rem; transition: border-color .15s, background-color .15s, transform .1s; }
+.qz:not([disabled]):hover { border-color: rgb(var(--c-alpine)); }
+.qz:not([disabled]):active { transform: scale(.98); }
+.qz-ok { border-color: rgb(var(--c-ok)); background: rgb(var(--c-ok) / .14); }
+.qz-bad { border-color: rgb(var(--c-crit)); background: rgb(var(--c-crit) / .1); text-decoration: line-through; }
+.qz-off { opacity: .55; }
+.prize { position: relative; aspect-ratio: 1; border-radius: 1rem; overflow: hidden; background: linear-gradient(160deg, rgb(var(--c-glacier) / .35), rgb(var(--c-amber) / .3)); }
+.prize img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.prize-ph { display: none; position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; color: rgb(var(--c-amberink)); text-align: center; padding: .5rem; }
+.prize-ph small { font-size: .72rem; font-weight: 600; color: rgb(var(--c-ink2)); }
+.prize.noimg .prize-ph { display: flex; }
+.prize-win { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 1rem; align-items: center; padding: .9rem; border-radius: 1rem; border: 2px solid rgb(var(--c-amber)); background: rgb(var(--c-amber) / .12); }
+.prize-pop .prize { animation: prize-pop .7s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes prize-pop { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.album-slot { display: block; border-radius: 1rem; }
+.album-slot:hover .prize, .album-slot:hover .album-lock { outline: 2px solid rgb(var(--c-alpine)); outline-offset: 2px; }
+.album-lock { aspect-ratio: 1; border-radius: 1rem; border: 2px dashed rgb(var(--c-line)); background: rgb(var(--c-surface)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; color: rgb(var(--c-ink2)); text-align: center; padding: .5rem; }
+.album-lock small { font-size: .75rem; }
+#album, #kids { scroll-margin-top: 8.5rem; }
+#offline { display: none; }
+html.is-offline #offline { display: block; }
+
 @tailwind utilities;
 
 @media (prefers-reduced-motion: reduce) {

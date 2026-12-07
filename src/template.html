@@ -8,6 +8,11 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#09182c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309182c'/%3E%3Cpath d='M4 24 12 10l4 6 3-4 9 12z' fill='%23fff'/%3E%3Cpath d='m12 10 2.2 3.3-2 1.4-1.8-1.6z' fill='%23f4b42c'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Альпы 2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;700;800&display=swap">
@@ -37,6 +42,7 @@
   <div class="wrap">
     <nav class="strip" id="daystrip" aria-label="Дни поездки"></nav>
   </div>
+  <div id="offline" class="bg-amber text-night text-sm font-semibold" role="status"><div class="wrap py-1.5">Нет сети. План, гиды, рецепты и списки работают, карта, видео и свежий прогноз — нет.</div></div>
 </header>
 
 <main id="app" class="min-h-[60vh]"></main>

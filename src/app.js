@@ -197,13 +197,120 @@
       <p class="text-xs text-ink2 mt-2 no-print">«Ехать» открывает Google Maps и сразу ведёт от того места, где вы сейчас, до этой точки. Следующий этап подсвечен жёлтым.</p></div>`;
   }
 
+  /* ---------- Прогноз погоды (Open-Meteo) ---------- */
+  const wxCode = (c) => (WX_CODES.find((x) => x[0].includes(c)) || [0, { ic: 'cloud', t: '' }])[1];
+  const fmtT = (v) => (v == null ? '–' : String(Math.round(v)).replace('-', '−') + '°');
+  let wx = store.get('wx', null), wxBusy = false;
+  const wxPoints = (n) => { const p = WX_DAYS[n]; return Array.isArray(p) ? p : (p && p[variant]) || []; };
+  const wxFirst = (date) => new Date(Date.parse(date + 'T12:00:00') - 15 * 864e5);
+  function wxEnsure() {
+    if (wxBusy || inFrame || !navigator.onLine) return;
+    const now = Date.now();
+    if (now < wxFirst(DAYS[0].date).getTime() - 864e5 || now > Date.parse(TRIP.end)) return;
+    if (wx && now - wx.t < 3 * 3600e3) return;
+    wxBusy = true;
+    const keys = Object.keys(WX_POINTS), P = keys.map((k) => WX_POINTS[k]);
+    const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + P.map((p) => p[1]).join(',') + '&longitude=' + P.map((p) => p[2]).join(',')
+      + '&elevation=' + P.map((p) => p[3]).join(',') + '&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max,wind_speed_10m_max&timezone=Europe%2FBerlin&forecast_days=16';
+    fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => {
+      const data = {};
+      (Array.isArray(j) ? j : [j]).forEach((loc, i) => {
+        const d = loc.daily, row = (data[keys[i]] = {});
+        d.time.forEach((t, k) => { row[t] = [d.weather_code[k], d.temperature_2m_max[k], d.temperature_2m_min[k], d.snowfall_sum[k], d.precipitation_probability_max[k], d.wind_speed_10m_max[k]]; });
+      });
+      wx = { t: Date.now(), data };
+      store.set('wx', wx);
+      if (/^#day-\d$/.test(location.hash)) { const y = window.scrollY; render(true); window.scrollTo(0, y); }
+    }).catch(() => {}).finally(() => { wxBusy = false; });
+  }
+  const wxRow = (k, date) => wx && wx.data[k] && wx.data[k][date];
+  function wxChip(k, date) {
+    const r = wxRow(k, date);
+    if (!r) return '';
+    const c = wxCode(r[0]);
+    return `<span class="chip ml-auto" title="${c.t}">${icon(c.ic)}${fmtT(r[1])}</span>`;
+  }
+  function wxCard(n, date) {
+    const pts = wxPoints(n);
+    let body;
+    if (!pts.some((k) => wxRow(k, date))) {
+      const first = wxFirst(date);
+      body = Date.now() < first.getTime()
+        ? `<p class="text-sm text-ink2">Прогноз появится здесь сам ${fmtDate(first.toISOString().slice(0, 10))}, за 16 дней до даты. Надёжным он станет за 3–5 дней.</p>`
+        : `<p class="text-sm text-ink2">${navigator.onLine ? 'Загружаем прогноз…' : 'Нет сети: прогноз загрузится, когда появится интернет.'}</p>`;
+    } else {
+      const ahead = Math.round((Date.parse(date + 'T12:00:00') - Date.now()) / 864e5);
+      body = `<div>${pts.map((k) => {
+        const r = wxRow(k, date);
+        if (!r) return '';
+        const c = wxCode(r[0]), P = WX_POINTS[k];
+        const extra = [c.t, r[3] > 0.2 ? `снег ${Math.round(r[3])} см` : '', r[4] != null ? `осадки ${r[4]}%` : '', r[5] != null ? `ветер до ${Math.round(r[5])} км/ч` : ''].filter(Boolean).join(' · ');
+        return `<div class="flex items-center gap-3 py-2 border-t border-line/70 first:border-0">${icon(c.ic, 'w-7 h-7 text-alpine flex-none')}<div class="min-w-0 flex-1"><b class="block leading-snug">${P[0]} <span class="text-xs text-ink2 font-normal">${P[3]} м</span></b><span class="text-sm text-ink2">${extra}</span></div><span class="num text-xl whitespace-nowrap">${fmtT(r[1])}<small class="text-ink2 text-sm"> / ${fmtT(r[2])}</small></span></div>`;
+      }).join('')}</div><p class="text-xs text-ink2 mt-2">${ahead > 5 ? 'До даты больше 5 дней, прогноз пока приблизительный. ' : ''}Open-Meteo, обновлено ${new Date(wx.t).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}${navigator.onLine ? '' : ', сейчас без сети'}.</p>`;
+    }
+    return `<div class="card p-4"><h2 class="eyebrow mb-1">${icon('cloud-sun', 'inline -mt-1 mr-1')}Прогноз погоды</h2>${body}</div>`;
+  }
+
+  /* ---------- В дороге с дочкой: за окном, викторина, призы ---------- */
+  let quiz = store.get('quiz', {}), prizes = store.get('prizes', {}), justWon = null, gotoKids = false;
+  function quizList(n) {
+    const q = (KIDS[n] || {}).quiz;
+    if (!q) return [];
+    if (Array.isArray(q)) return q.map((x, i) => [`d${n}:${i}`, x]);
+    return [...(q[variant] || []).map((x, i) => [`d${n}${variant}:${i}`, x]), ...(q.all || []).map((x, i) => [`d${n}all:${i}`, x])];
+  }
+  function shuffleIdx(seed, len) {
+    let h = 7;
+    for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const idx = [...Array(len).keys()];
+    for (let i = len - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    return idx;
+  }
+  const prizeImg = (key) => `<div class="prize"><img src="img/${PRIZES[key].img}" alt="${esc(PRIZES[key].name)}" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="prize-ph">${icon(key === 'grand' ? 'trophy' : 'gift', 'w-10 h-10')}<small>картинка скоро появится</small></span></div>`;
+  function quizScore(n) {
+    const list = quizList(n);
+    const answered = list.filter(([id]) => quiz[id] != null).length, right = list.filter(([id]) => quiz[id] === 0).length;
+    return { list, answered, right, need: Math.ceil(list.length / 2), finished: list.length > 0 && answered === list.length };
+  }
+  function kidsCard(n) {
+    const k = KIDS[n];
+    if (!k) return '';
+    const { list, right, need, finished } = quizScore(n);
+    const qhtml = list.map(([id, x], qi) => {
+      const ans = quiz[id];
+      return `<div class="rounded-xl border border-line p-3"><p class="font-semibold leading-snug">${qi + 1}. ${x.q}</p><div class="grid gap-1.5 mt-2 sm:grid-cols-3">${shuffleIdx(id + x.q, x.opts.length).map((oi) => {
+        const st = ans == null ? '' : oi === 0 ? 'qz-ok' : oi === ans ? 'qz-bad' : 'qz-off';
+        return `<button type="button" class="qz ${st}" ${ans == null ? `data-quiz="${id}" data-opt="${oi}"` : 'disabled'}>${x.opts[oi]}</button>`;
+      }).join('')}</div>${ans != null ? `<p class="text-sm mt-2 ${ans === 0 ? 'text-ok' : 'text-ink2'}"><b>${ans === 0 ? 'Верно!' : 'Правильный ответ: ' + x.opts[0] + '.'}</b> ${x.a}</p>` : ''}</div>`;
+    }).join('');
+    let result;
+    if (prizes[n]) result = `<div class="prize-win ${justWon === n ? 'prize-pop' : ''}">${prizeImg(n)}<div class="min-w-0"><p class="eyebrow">${icon('party-popper', 'inline -mt-1 mr-1')}Приз дня ${n}</p><p class="display text-2xl">${PRIZES[n].name}</p><p class="text-sm text-ink2">Картинка уже в <a class="underline" href="#home" data-album>альбоме призов</a> на главной.</p></div></div>`;
+    else if (finished) result = `<div class="rounded-xl bg-surface2 p-3 flex flex-wrap items-center gap-3"><p class="flex-1 min-w-0">Верно ${right} из ${list.length}, а для приза нужно ${need}. Не беда, попробуй ещё раз!</p><button type="button" class="btn btn-primary btn-sm" data-quiz-reset="${n}">${icon('rotate-ccw')}Ещё раз</button></div>`;
+    else result = `<p class="text-sm text-ink2">${icon('gift', 'inline -mt-1 mr-1')}Ответь правильно хотя бы на ${need} из ${list.length}, и в альбоме появится картинка-приз. Какой зверёк ждёт сегодня, узнаешь в конце.</p>`;
+    const win = k.window ? `<h3 class="font-semibold mb-2">${icon('eye', 'inline -mt-1 mr-1')}За окном</h3><ol class="grid gap-2.5 mb-5">${k.window.map((w) => `<li class="flex gap-3"><span class="num text-sm text-ink2 w-16 flex-none pt-0.5">${w.t}</span><span class="min-w-0"><b class="block leading-snug">${w.h}</b><span class="text-[.93rem] text-ink2">${w.d}</span></span></li>`).join('')}</ol>` : '';
+    const games = k.games ? `<details class="rounded-xl border border-line p-3 mt-4"><summary class="font-semibold cursor-pointer">${icon('gamepad-2', 'inline -mt-1 mr-1')}Игры без экранов</summary><ul class="mt-2 grid gap-2">${CAR_GAMES.map((g) => `<li><b>${g[0]}.</b> <span class="text-ink2">${g[1]}</span></li>`).join('')}</ul></details>` : '';
+    return `<section class="card p-4 sm:p-5 mt-5 no-print" id="kids"><h2 class="display text-2xl mb-3">${icon('baby', 'inline -mt-1 mr-1 w-6 h-6')}В дороге с дочкой</h2>${win}
+      <h3 class="font-semibold mb-2">${icon('circle-help', 'inline -mt-1 mr-1')}Викторина дня <span class="text-sm text-ink2 font-normal">· верно ${right} из ${list.length}</span></h3>
+      <div class="grid gap-3">${qhtml}</div><div class="mt-4">${result}</div>${games}</section>`;
+  }
+  function albumSection() {
+    const got = DAYS.filter((d) => prizes[d.n]).length;
+    if (got === DAYS.length && !prizes.grand) { prizes.grand = Date.now(); store.set('prizes', prizes); }
+    const slot = (key, label, href) => prizes[key]
+      ? `<a href="${href}" class="album-slot no-underline">${prizeImg(key)}<span class="block text-sm font-semibold leading-snug mt-1.5">${PRIZES[key].name}</span></a>`
+      : `<a href="${href}" ${key === 'grand' ? '' : 'data-kids'} class="album-slot no-underline"><span class="album-lock">${icon('lock', 'w-7 h-7')}<b class="display text-lg">${label}</b><small>${key === 'grand' ? 'за все семь призов' : 'пройди викторину'}</small></span></a>`;
+    return `<section class="mb-10" id="album">${sectionHead('Для дочки', 'Альбом призов', `За каждый день, где верна хотя бы половина ответов викторины, сюда попадает картинка-зверушка. Собери все семь, и откроется главный приз. Сейчас собрано: ${got} из ${DAYS.length}.`)}
+      <div class="grid gap-3 grid-cols-2 sm:grid-cols-4">${DAYS.map((d) => slot(d.n, 'День ' + d.n, '#day-' + d.n)).join('')}${slot('grand', 'Главный приз', '#home')}</div>
+      ${got ? `<button type="button" class="btn btn-ghost btn-sm mt-3 no-print" data-album-reset>${icon('rotate-ccw')}Начать альбом заново</button>` : ''}</section>`;
+  }
+
   /* ---------- Страница дня ---------- */
   function dayView(n, printing) {
     const d = dayData(n);
     const base = DAYS[n - 1];
     const prev = n > 1 ? `<a class="btn btn-ghost btn-sm" href="#day-${n - 1}">${icon('chevron-left')}День ${n - 1}</a>` : '<span></span>';
     const next = n < DAYS.length ? `<a class="btn btn-ghost btn-sm" href="#day-${n + 1}">День ${n + 1}${icon('chevron-right')}</a>` : '<span></span>';
-    const variants = base.variants ? `<div class="card p-4 mb-5 no-print"><p class="eyebrow mb-2">Выберите сценарий дня</p><div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label="Сценарий дня">${Object.keys(base.variants).map((k) => { const v = base.variants[k]; return `<button type="button" data-variant="${k}" aria-pressed="${k === variant}" class="text-left rounded-xl border-2 p-3 transition-colors ${k === variant ? 'border-amber bg-amber/15' : 'border-line hover:border-ink2'}"><span class="flex items-center gap-2"><span class="sign text-base">${v.badge}</span>${k === variant ? icon('circle-check', 'text-ok w-5 h-5') : ''}</span><b class="block mt-2 leading-snug">${v.pick}</b><span class="text-sm text-ink2">${v.pickSub}</span></button>`; }).join('')}</div></div>` : '';
+    const variants = base.variants ? `<div class="card p-4 mb-5 no-print"><p class="eyebrow mb-2">Выберите сценарий дня</p><div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label="Сценарий дня">${Object.keys(base.variants).map((k) => { const v = base.variants[k]; return `<button type="button" data-variant="${k}" aria-pressed="${k === variant}" class="text-left rounded-xl border-2 p-3 transition-colors ${k === variant ? 'border-amber bg-amber/15' : 'border-line hover:border-ink2'}"><span class="flex items-center gap-2"><span class="sign text-base">${v.badge}</span>${k === variant ? icon('circle-check', 'text-ok w-5 h-5') : ''}${wxChip(WX_DAYS[6][k][0], base.date)}</span><b class="block mt-2 leading-snug">${v.pick}</b><span class="text-sm text-ink2">${v.pickSub}</span></button>`; }).join('')}</div></div>` : '';
     const dinner = d.dinner && RECIPES[d.dinner] ? `<a href="#food" data-recipe="${d.dinner}" class="card p-4 flex items-center gap-4 no-underline hover:border-alpine transition-colors"><span class="grid place-items-center w-12 h-12 rounded-xl bg-amber/25 text-amberink flex-none">${icon('chef-hat', 'w-6 h-6')}</span><span class="min-w-0 flex-1"><span class="eyebrow block">Ужин дома</span><b class="block text-lg leading-snug">${RECIPES[d.dinner].title}</b><span class="text-sm text-ink2">${RECIPES[d.dinner].time} · открыть рецепт</span></span>${icon('chevron-right', 'text-ink2')}</a>` : '';
     return `<section class="${printing ? 'print-day' : ''}">
       <div class="relative bg-night text-white">
@@ -222,8 +329,9 @@
         ${variants}
         ${(d.alerts || []).length ? `<div class="grid gap-2 mb-5">${d.alerts.map(note).join('')}</div>` : ''}
         <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] items-start">
-          <div class="min-w-0">${legsCard(n, d)}<h2 class="eyebrow mb-2">Почасовой план</h2>${timeline(d.tl)}</div>
+          <div class="min-w-0">${legsCard(n, d)}<h2 class="eyebrow mb-2">Почасовой план</h2>${timeline(d.tl)}${printing ? '' : kidsCard(n)}</div>
           <aside class="grid gap-4 min-w-0">
+            ${printing ? '' : wxCard(n, d.date)}
             <div class="card p-4"><h2 class="eyebrow mb-1">Высотный профиль дня</h2>${profileSvg(d.profile, { id: 'd' + n, w: availW(16, true), label: 'Высота точек дня над уровнем моря' })}<p class="text-xs text-ink2 mt-1">Высота точек маршрута, метры над уровнем моря</p></div>
             <a class="btn btn-amber no-print" href="${gmRoute(d.route)}" target="_blank" rel="noopener">${icon('map')}Весь маршрут дня в Google Maps</a>
             ${dinner}
@@ -277,6 +385,8 @@
         <ol class="grid gap-3 sm:grid-cols-2 mb-10">${DAYS.map((b) => { const d = dayData(b.n); return `<li><a href="#day-${d.n}" class="card flex overflow-hidden no-underline h-full hover:border-alpine hover:shadow-card transition-all">
           <div class="photo w-28 sm:w-36 flex-none"><img src="img/${esc(d.img)}" alt="" loading="lazy" onerror="this.remove()"><span class="absolute left-0 top-2 sign text-base">День ${d.n}</span></div>
           <div class="p-3 min-w-0 flex-1"><p class="text-sm text-ink2">${fmtDate(d.date)}, ${d.wd}</p><h3 class="display text-xl sm:text-2xl mt-0.5">${d.title}</h3><p class="text-sm text-ink2 mt-1 line-clamp-2">${d.sub}</p><p class="flex flex-wrap gap-1.5 mt-2"><span class="chip">${icon('route')}${d.km} км</span><span class="chip">${icon('clock')}${d.drive}</span></p></div></a></li>`; }).join('')}</ol>
+
+        ${albumSection()}
 
         ${sectionHead('Где ночуем', 'Ключевые адреса')}
         <div class="grid gap-3 sm:grid-cols-3">${TRIP.bases.map((b) => `<div class="card p-4 flex flex-col gap-2"><p class="eyebrow">${b.when}</p><p class="font-semibold leading-snug">${b.name}</p><p class="text-sm text-ink2">${b.addr}</p><div class="mt-auto pt-1">${navBtn(b.place, 'Маршрут сюда', 'btn-ghost btn-sm')}</div></div>`).join('')}</div>
@@ -483,6 +593,10 @@
         <section class="card p-4 sm:p-5"><h3 class="display text-2xl mb-2">Чек-лист</h3>${progress('pre', all)}${CHECKLIST.map((g) => `<h4 class="eyebrow mt-4 mb-1 !text-[.8rem]">${g.name}</h4><div>${g.items.map((it) => checkRow('pre', it)).join('')}</div>`).join('')}</section>
         <div class="grid gap-5 min-w-0">
           <section class="card p-4 sm:p-5"><h3 class="display text-2xl mb-3">Ссылки и веб-камеры</h3>${LINKS.map((g) => `<h4 class="eyebrow mt-3 first:mt-0 mb-2 !text-[.8rem]">${g.name}</h4><div class="grid gap-2">${g.items.map(mediaCard).join('')}</div>`).join('')}</section>
+          <section class="card p-4 sm:p-5 no-print" id="offline-card"><h3 class="display text-2xl mb-1">${icon('wifi-off', 'inline -mt-1 mr-1 w-6 h-6')}Сайт без интернета</h3>
+            <p class="text-sm font-semibold mt-1" id="offline-status">Проверяем…</p>
+            <p class="text-sm text-ink2 mt-2">Откройте сайт один раз с интернетом: он сохранится на телефоне целиком, вместе с фотографиями (около 6 МБ). Без сети не работают только подложка карты, видео и свежий прогноз погоды: покажется последний загруженный. Обновления подтянутся сами, когда снова появится сеть.</p>
+            <ul class="text-sm mt-3 grid gap-1.5"><li>${icon('smartphone', 'inline -mt-1 mr-1')}<b>iPhone, Safari:</b> кнопка «Поделиться» → «На экран „Домой“».</li><li>${icon('smartphone', 'inline -mt-1 mr-1')}<b>Android, Chrome:</b> меню ⋮ → «Установить приложение» или «Добавить на главный экран».</li></ul></section>
           <section class="card p-4 sm:p-5"><h3 class="display text-2xl mb-1">Экстренные номера</h3><p class="text-sm text-ink2 mb-2">Единый номер 112 работает во всех четырёх странах.</p><dl class="grid grid-cols-2 gap-2">${EMERGENCY.map((e) => `<div class="rounded-xl bg-surface2 px-3 py-2"><dt class="text-sm text-ink2">${e[0]}</dt><dd class="num text-2xl">${e[1]}</dd></div>`).join('')}</dl></section>
         </div>
       </div>
@@ -517,12 +631,33 @@
     document.title = (m && view !== 'home' ? `День ${m[1]}: ${dayData(+m[1]).title} · ` : '') + 'Новогодние Альпы 2026–2027';
     if (view === 'home') { tickCountdown(); if (!cdTimer) cdTimer = setInterval(tickCountdown, 1000); }
     if (view === 'map') initMap();
+    if (m) wxEnsure();
+    if (view === 'checklist') offlineStatus();
+    if (gotoKids && m) { gotoKids = false; const el = $('#kids'); if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 30); return; }
+    if (view === 'home' && location.hash === '#album') { const el = $('#album'); if (el) el.scrollIntoView(); return; }
     // на телефоне рецепты идут лентой: прокручиваем её к выбранному
     const rt = $('#recipeTabs'), sel = rt && rt.querySelector('[aria-selected="true"]');
     if (sel && rt.scrollWidth > rt.clientWidth) rt.scrollLeft = sel.offsetLeft - rt.offsetLeft - (rt.clientWidth - sel.offsetWidth) / 2;
     if (!keepScroll) window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', () => render(false));
+
+  /* ---------- Офлайн: сервис-воркер и индикатор сети ---------- */
+  const canSW = 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !inFrame;
+  if (canSW) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const setNet = () => document.documentElement.classList.toggle('is-offline', !navigator.onLine);
+  window.addEventListener('online', () => { setNet(); wxEnsure(); });
+  window.addEventListener('offline', setNet);
+  setNet();
+  function offlineStatus() {
+    const el = $('#offline-status');
+    if (!el) return;
+    if (!canSW) { el.textContent = 'Сохранение работает только на опубликованном сайте в обычном браузере.'; return; }
+    navigator.serviceWorker.ready.then(() => caches.keys()).then((keys) => {
+      const ok = keys.some((k) => k.startsWith('alps-v'));
+      el.innerHTML = ok ? `<span class="text-ok">${icon('circle-check', 'inline -mt-1 mr-1')}Сохранено на этом устройстве: сайт откроется без интернета.</span>` : 'Сохраняется… Откройте эту страницу ещё раз через минуту.';
+    }).catch(() => { el.textContent = 'Не удалось проверить сохранение.'; });
+  }
   // горизонтальные ленты (дни в шапке, рецепты на телефоне) крутятся и колесом мыши
   document.addEventListener('wheel', (e) => {
     const st = e.target.closest('.strip');
@@ -542,8 +677,20 @@
 
   /* ---------- Действия ---------- */
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-variant],[data-kind],[data-foodtab],[data-recipe-tab],[data-recipe],[data-b][data-val],[data-b-reset],[data-print],[data-scroll],[data-leg],[data-leg-reset]');
+    const t = e.target.closest('[data-variant],[data-kind],[data-foodtab],[data-recipe-tab],[data-recipe],[data-b][data-val],[data-b-reset],[data-print],[data-scroll],[data-leg],[data-leg-reset],[data-quiz],[data-quiz-reset],[data-album-reset],[data-kids],[data-album]');
     if (!t) return;
+    if (t.dataset.quiz) {
+      quiz[t.dataset.quiz] = +t.dataset.opt; store.set('quiz', quiz);
+      const n = +t.dataset.quiz.match(/^d(\d)/)[1], sc = quizScore(n);
+      if (sc.finished && sc.right >= sc.need && !prizes[n]) { prizes[n] = Date.now(); store.set('prizes', prizes); justWon = n; }
+      const y = window.scrollY; render(true); window.scrollTo(0, y);
+      if (justWon === n) { const el = $('.prize-win'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); justWon = null; }
+      return;
+    }
+    if (t.dataset.quizReset) { const n = t.dataset.quizReset; quizList(+n).forEach(([id]) => delete quiz[id]); store.set('quiz', quiz); const y = window.scrollY; render(true); window.scrollTo(0, y); return; }
+    if (t.hasAttribute('data-album-reset')) { if (confirm('Начать альбом заново? Все призы и ответы викторины сотрутся.')) { quiz = {}; prizes = {}; store.set('quiz', quiz); store.set('prizes', prizes); const y = window.scrollY; render(true); window.scrollTo(0, y); } return; }
+    if (t.hasAttribute('data-kids')) { gotoKids = true; return; }
+    if (t.hasAttribute('data-album')) { e.preventDefault(); location.hash = '#album'; return; }
     if (t.dataset.leg) { const [k, i] = t.dataset.leg.split(':'); store.set('leg:' + k, Math.max(+i, store.get('leg:' + k, -1))); setTimeout(() => { const y = window.scrollY; render(true); window.scrollTo(0, y); }, 600); return; }
     if (t.dataset.legReset) { store.set('leg:' + t.dataset.legReset, -1); const y = window.scrollY; render(true); window.scrollTo(0, y); return; }
     if (t.dataset.variant) { variant = t.dataset.variant; store.set('d6', variant); bud.variant = variant; store.set('budget', bud); render(true); }
