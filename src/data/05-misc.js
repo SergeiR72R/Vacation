@@ -2,11 +2,11 @@
 const BUDGET = {
   chf: 1.085, // 1 CHF в евро, курс ЕЦБ на начало декабря 2026
   kmBase: 594 + 211 + 27 + 120 + 138 + 730, // дни 1–5 и 7
-  kmVariant: { a: 159, b: 228, c: 126 },
+  kmVariant: { a: 159, b: 228, c: 126, d: 221 },
   tmb: 55.5,
   // A5 Курмайёр–Ивреа 23,50 + Ивреа–Pont-Saint-Martin туда-обратно 4,80 + Ивреа–Кьяссо ≈ 19 + A40 во Франции ≈ 8
   tollBase: 23.5 + 4.8 + 19 + 8,
-  tollVariant: { a: 4.8, b: 24.8, c: 0 },
+  tollVariant: { a: 4.8, b: 24.8, c: 0, d: 15 }, // Г: Ивреа–Шатийон 7,50 € в одну сторону
   skyway: {
     none: null,
     pav: { name: 'до Pavillon, 28 € онлайн', a: 28, s: 24.6, k: 19.6 },
@@ -21,11 +21,16 @@ const BUDGET = {
     combo: { name: 'музей и лифт: 23 €, ребёнок — 20 €', a: 23, k: 20 },
   },
   parkBase: 14, // Грюйер 2 CHF, Веве 2 CHF, Беллинцона 3 CHF, Люцерн 6 CHF
-  parkVariant: { a: 0, b: 0, c: 11 },
+  parkVariant: { a: 0, b: 0, c: 11, d: 10 },
+  cerv: {
+    none: null,
+    pm: { name: 'Plan Maison туда-обратно: 20 €, 65+ 17,50 €, ребёнок 10 €', a: 20, s: 17.5, k: 10 },
+    pr: { name: 'Plateau Rosà туда-обратно: 57 €, 65+ 50 €, ребёнок 28,50 €', a: 57, s: 50, k: 28.5 },
+  },
   defaults: {
     seniors: 2, kidUnder8: true, cons: 7.5, fuel: 1.92, vignette: true,
     skyway: 'top', skyN: 4, bard: true, gruyeres: false,
-    piamprato: true, piamAdults: 0, variant: 'a', skiers: 2, aostaTicket: false, cinema: 'museum',
+    piamprato: true, piamAdults: 0, variant: 'a', skiers: 2, aostaTicket: false, cinema: 'museum', cervLift: 'pm',
     grocery: 55, nye: 60, pizza: 1, pizzaCost: 75, coffee: 10, stay: 0,
   },
 };

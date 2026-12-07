@@ -203,7 +203,7 @@
     const base = DAYS[n - 1];
     const prev = n > 1 ? `<a class="btn btn-ghost btn-sm" href="#day-${n - 1}">${icon('chevron-left')}День ${n - 1}</a>` : '<span></span>';
     const next = n < DAYS.length ? `<a class="btn btn-ghost btn-sm" href="#day-${n + 1}">День ${n + 1}${icon('chevron-right')}</a>` : '<span></span>';
-    const variants = base.variants ? `<div class="card p-4 mb-5 no-print"><p class="eyebrow mb-2">Выберите сценарий дня</p><div class="grid gap-2 sm:grid-cols-3" role="group" aria-label="Сценарий дня">${Object.keys(base.variants).map((k) => { const v = base.variants[k]; return `<button type="button" data-variant="${k}" aria-pressed="${k === variant}" class="text-left rounded-xl border-2 p-3 transition-colors ${k === variant ? 'border-amber bg-amber/15' : 'border-line hover:border-ink2'}"><span class="flex items-center gap-2"><span class="sign text-base">${v.badge}</span>${k === variant ? icon('circle-check', 'text-ok w-5 h-5') : ''}</span><b class="block mt-2 leading-snug">${v.pick}</b><span class="text-sm text-ink2">${v.pickSub}</span></button>`; }).join('')}</div></div>` : '';
+    const variants = base.variants ? `<div class="card p-4 mb-5 no-print"><p class="eyebrow mb-2">Выберите сценарий дня</p><div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label="Сценарий дня">${Object.keys(base.variants).map((k) => { const v = base.variants[k]; return `<button type="button" data-variant="${k}" aria-pressed="${k === variant}" class="text-left rounded-xl border-2 p-3 transition-colors ${k === variant ? 'border-amber bg-amber/15' : 'border-line hover:border-ink2'}"><span class="flex items-center gap-2"><span class="sign text-base">${v.badge}</span>${k === variant ? icon('circle-check', 'text-ok w-5 h-5') : ''}</span><b class="block mt-2 leading-snug">${v.pick}</b><span class="text-sm text-ink2">${v.pickSub}</span></button>`; }).join('')}</div></div>` : '';
     const dinner = d.dinner && RECIPES[d.dinner] ? `<a href="#food" data-recipe="${d.dinner}" class="card p-4 flex items-center gap-4 no-underline hover:border-alpine transition-colors"><span class="grid place-items-center w-12 h-12 rounded-xl bg-amber/25 text-amberink flex-none">${icon('chef-hat', 'w-6 h-6')}</span><span class="min-w-0 flex-1"><span class="eyebrow block">Ужин дома</span><b class="block text-lg leading-snug">${RECIPES[d.dinner].title}</b><span class="text-sm text-ink2">${RECIPES[d.dinner].time} · открыть рецепт</span></span>${icon('chevron-right', 'text-ink2')}</a>` : '';
     return `<section class="${printing ? 'print-day' : ''}">
       <div class="relative bg-night text-white">
@@ -334,7 +334,7 @@
     if (map) { map.remove(); map = null; }
     map = L.map(el, { scrollWheelZoom: false, tap: true }).setView([46.6, 7.8], 7);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
-    const variantKey = { a: 'd6a', b: 'd6b', c: 'd6c' }[variant];
+    const variantKey = { a: 'd6a', b: 'd6b', c: 'd6c', d: 'd6d' }[variant];
     DAYS.forEach((d, i) => { const key = d.n === 6 ? variantKey : 'd' + d.n; if (ROUTES[key]) L.polyline(decodePoly(ROUTES[key]), { color: DAY_COLORS[i], weight: 4, opacity: 0.85 }).bindTooltip(`День ${d.n}: ${dayData(d.n).title}`, { sticky: true }).addTo(map); });
     mapLayers = L.layerGroup().addTo(map);
     drawMarkers(true);
@@ -417,6 +417,9 @@
     } else if (v === 'b') {
       tickets.push(['Канатка Аоста–Пила', adults * 8 + (kidFree ? 0 : 6), 'туда-обратно 8 €, до 8 лет бесплатно']);
       tickets.push(['Аоста: римский театр', b.aostaTicket ? adults * 10 : 0, b.aostaTicket ? 'единый билет 10 €, до 18 бесплатно' : 'смотрим снаружи']);
+    } else if (v === 'd') {
+      const cl = BUDGET.cerv[b.cervLift];
+      tickets.push(['Червиния: канатка', cl ? reg * cl.a + sen * cl.s + (kidFree ? 0 : cl.k) : 0, cl ? cl.name + (kidFree ? ', дочка бесплатно' : '') : 'смотрим из посёлка']);
     } else {
       const m = BUDGET.cinema[b.cinema];
       tickets.push(['Турин: Музей кино', m ? adults * m.a + m.k : 0, m ? m.name : 'не идём']);
@@ -426,7 +429,7 @@
       ['Пиццерии', b.pizza * b.pizzaCost, `${b.pizza} × ≈ ${b.pizzaCost} € на пятерых`],
       ['Кофе и горячий шоколад', b.coffee * 6, `${b.coffee} €/день × 6`],
     ];
-    const park = [['Парковки', BUDGET.parkBase + BUDGET.parkVariant[v] + (sky ? 6 : 0), 'Грюйер, Веве, Skyway, Ивреа, Беллинцона, Люцерн']];
+    const park = [['Парковки', BUDGET.parkBase + BUDGET.parkVariant[v] + (sky ? 6 : 0), 'Грюйер, Веве, Skyway, Ивреа, Беллинцона, Люцерн' + ({ c: ', Турин', d: ', Червиния' }[v] || '')]];
     const cats = [['Дорога', 'car', road], ['Подъёмники и билеты', 'ticket', tickets], ['Лыжи и прокат', 'snowflake', ski], ['Еда', 'utensils', food], ['Парковки', 'square-parking', park]];
     if (b.stay > 0) cats.push(['Жильё', 'bed-double', [['Жильё за 6 ночей', b.stay, 'ваша сумма']]]);
     const out = cats.map((c) => ({ name: c[0], ic: c[1], rows: c[2], sum: c[2].reduce((s, r) => s + r[1], 0) }));
@@ -453,14 +456,15 @@
       ${sectionHead('Считаем заранее', 'Калькулятор бюджета', 'Меняйте переключатели: итог на пятерых и на одного пересчитывается сразу. Цены сверены в декабре 2026 года, оценочные суммы отмечены знаком ≈.')}
       <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] items-start">
         <div class="grid gap-4 min-w-0">
-          ${group('Состав', 'users', seg('seniors', 'Сколько взрослых старше 65 лет', [[0, 'никого'], [1, 'один'], [2, 'двое']]) + sw('kidUnder8', 'Дочке меньше 8 лет', 'бесплатно на Skyway, в Шампорше и на канатке в Пилу; нужен паспорт'))}
+          ${group('Состав', 'users', seg('seniors', 'Сколько взрослых старше 65 лет', [[0, 'никого'], [1, 'один'], [2, 'двое']]) + sw('kidUnder8', 'Дочке меньше 8 лет', 'бесплатно на Skyway, в Шампорше и на канатках в Пилу и Червинии; нужен паспорт'))}
           ${group('Дорога', 'car', num('cons', 'Расход топлива', 'л/100 км', 0.1, 3, 20) + num('fuel', 'Цена топлива', '€/л', 0.01, 1, 3) + sw('vignette', 'Покупаем виньетку Швейцарии 2027', 'виньетка 2026 года тоже действует до 31 января 2027'))}
           ${group('31 декабря: Skyway Monte Bianco', 'cable-car', seg('skyway', 'Куда поднимаемся', [['none', 'не едем'], ['pav', 'Pavillon, 2173 м'], ['top', 'Пунта Хельброннер, 3466 м']]) + seg('skyN', 'Сколько взрослых едет', [[2, '2'], [3, '3'], [4, '4']]))}
           ${group('Билеты', 'ticket', sw('bard', 'Музеи крепости Форте-ди-Бард', BUDGET.bard.name) + sw('gruyeres', 'Заходим внутрь замка Грюйер', 'в плане только бесплатная прогулка снаружи'))}
           ${group('1 января: Пьямпрато', 'snowflake', sw('piamprato', 'Дочка катается на учебной ленте', 'лента Baby Park и прокат') + seg('piamAdults', 'Взрослых на лыжах', [[0, '0'], [1, '1'], [2, '2']]))}
-          ${group('4 января: сценарий дня', 'split', seg('variant', 'Куда едем', [['a', 'А · Шампорше'], ['b', 'Б · Аоста и Пила'], ['c', 'В · Турин']])
+          ${group('4 января: сценарий дня', 'split', seg('variant', 'Куда едем', [['a', 'А · Шампорше'], ['b', 'Б · Аоста и Пила'], ['c', 'В · Турин'], ['d', 'Г · Маттерхорн']])
             + (bud.variant === 'a' ? seg('skiers', 'Сколько взрослых катается', [[1, '1'], [2, '2'], [3, '3'], [4, '4']]) : '')
             + (bud.variant === 'b' ? sw('aostaTicket', 'Берём билет в римский театр', 'единый билет «Aosta archeologica», 10 €') : '')
+            + (bud.variant === 'd' ? seg('cervLift', 'Канатка в Червинии', [['none', 'не поднимаемся'], ['pm', 'Plan Maison, 2555 м'], ['pr', 'Plateau Rosà, 3480 м']]) : '')
             + (bud.variant === 'c' ? seg('cinema', 'Музей кино в Моле-Антонеллиана', [['none', 'не идём'], ['museum', 'музей'], ['combo', 'музей и лифт']]) : ''))}
           ${group('Еда', 'utensils', num('grocery', 'Продукты на день', '€', 5, 0, 300) + num('nye', 'Надбавка на новогодний стол', '€', 5, 0, 500) + seg('pizza', 'Походов в пиццерию', [[0, '0'], [1, '1'], [2, '2']]) + num('pizzaCost', 'Чек в пиццерии на пятерых', '€', 5, 0, 300) + num('coffee', 'Кофе и шоколад в барах', '€/день', 1, 0, 100))}
           ${group('Жильё', 'bed-double', num('stay', 'Если хотите учесть жильё', '€', 10, 0, 10000))}

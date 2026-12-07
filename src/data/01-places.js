@@ -43,6 +43,8 @@ const PLACES = {
 
   chardonney: { name: 'Гондола Chardonney, Шампорше', kind: 'sight', lat: 45.621, lon: 7.6059, q: 'Telecabina Chardonney-Laris, Champorcher AO, Italy', note: 'Вариант А: лыжи, 1448 м', day: 6 },
   laris: { name: 'Ларис, верхняя станция', kind: 'sight', lat: 45.6089, lon: 7.5849, q: 'Laris, Champorcher AO', note: '1930 м, учебные ленты', day: 6 },
+  'cervinia-p': { name: 'Парковка у подъёмников, Червиния', kind: 'parking', lat: 45.9355, lon: 7.6349, q: 'Piazzale Funivie, 11021 Breuil-Cervinia AO, Italy', note: 'Cervino Ski Paradise, 10 € за день', day: 6 },
+  'plan-maison': { name: 'Plan Maison, вид на Маттерхорн', kind: 'sight', lat: 45.9416, lon: 7.6548, q: 'Plan Maison, Breuil-Cervinia, Italy', note: '2555 м, канатка из посёлка', day: 6 },
   'aosta-pila-p': { name: 'Парковка у канатки Аоста–Пила', kind: 'parking', lat: 45.7326, lon: 7.3216, q: 'Telecabina Aosta-Pila, Strada Ponte Suaz 4, 11100 Aosta, Italy', note: 'Вариант Б: бесплатно', day: 6 },
   pila: { name: 'Пила', kind: 'sight', lat: 45.6873, lon: 7.3108, q: 'Pila, Gressan AO, Italy', note: '1800 м, панорама', day: 6 },
   'aosta-chanoux': { name: 'Аоста, Piazza Chanoux', kind: 'sight', lat: 45.738, lon: 7.3208, q: 'Piazza Chanoux, 11100 Aosta, Italy', note: 'Рождественский рынок до 6 января', day: 6 },
