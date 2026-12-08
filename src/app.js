@@ -133,10 +133,11 @@
     // во встроенной рамке (артефакт) плеер заблокирован: открываем ролик на YouTube
     if (inFrame) { window.open('https://www.youtube.com/watch?v=' + b.dataset.yt, '_blank', 'noopener'); return; }
     const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&playsinline=1&fs=1`;
     f.className = 'block w-full aspect-video';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
+    f.setAttribute('webkitallowfullscreen', '');
     f.title = b.getAttribute('aria-label');
     b.replaceWith(f);
   });
@@ -653,6 +654,9 @@
   window.addEventListener('resize', () => {
     const w = document.documentElement.clientWidth;
     if (w === lastW) return;
+    // видео на весь экран меняет ширину окна: перерисовка удалила бы плеер, поэтому не трогаем страницу,
+    // пока идёт полноэкранный режим или на ней открыт ролик
+    if (document.fullscreenElement || document.webkitFullscreenElement || $('#app iframe')) return;
     lastW = w;
     clearTimeout(rt);
     rt = setTimeout(() => { if (/^#?(home|day-\d)?$/.test(location.hash)) { const y = window.scrollY; render(true); window.scrollTo(0, y); } }, 200);
