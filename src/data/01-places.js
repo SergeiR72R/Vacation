@@ -55,8 +55,10 @@ const PLACES = {
   'gros-cidac': { name: 'Gros Cidac, Аоста', kind: 'food', lat: 45.7319, lon: 7.3173, q: 'Gros Cidac, Via Paravera 4, 11100 Aosta, Italy', note: 'Ежедневно 07:30–20:30' },
   'vittorio-park': { name: 'Паркинг Vittorio Park, Турин', kind: 'parking', lat: 45.0651, lon: 7.6949, q: 'Vittorio Park, Piazza Vittorio Veneto 14, 10123 Torino, Italy', note: 'Вариант В: 1,80 €/ч, до 18 €/день', day: 6 },
   cappuccini: { name: 'Монте-деи-Каппуччини, Турин', kind: 'sight', lat: 45.0596, lon: 7.6975, q: 'Monte dei Cappuccini, Torino, Italy', note: 'Смотровая: город и Альпы', day: 6 },
-  mole: { name: 'Моле-Антонеллиана, Музей кино', kind: 'sight', lat: 45.069, lon: 7.6932, q: 'Museo Nazionale del Cinema, Mole Antonelliana, Torino', note: 'Пн 09:00–19:00', day: 6 },
+  mole: { name: 'Моле-Антонеллиана', kind: 'sight', lat: 45.069, lon: 7.6932, q: 'Mole Antonelliana, Torino, Italy', note: 'Символ Турина, 167,5 м', day: 6 },
   'piazza-castello': { name: 'Турин, Piazza Castello', kind: 'sight', lat: 45.0711, lon: 7.6857, q: 'Piazza Castello, Torino, Italy', note: 'Королевский дворец', day: 6 },
+  madama: { name: 'Палаццо Мадама, Турин', kind: 'sight', lat: 45.0709, lon: 7.6863, q: 'Palazzo Madama, Piazza Castello, 10122 Torino, Italy', note: 'Пн 10:00–18:00, касса до 17:00', day: 6 },
+  solferino: { name: 'Рождественская деревня и каток, Piazza Solferino', kind: 'sight', lat: 45.0688, lon: 7.6795, q: 'Piazza Solferino, 10121 Torino, Italy', note: 'До 6 января', day: 6 },
   pieros: { name: "Piero's Farinata, Турин", kind: 'food', lat: 45.0669, lon: 7.69, q: "Piero's, Via Principe Amedeo 25, 10123 Torino, Italy", note: 'Фарината и пицца на вынос', day: 6 },
 
   'bz-p': { name: 'Autosilo Piazza del Sole, Беллинцона', kind: 'parking', lat: 46.1933, lon: 9.024, q: 'Autosilo Piazza del Sole, 6500 Bellinzona, Switzerland', note: '2 CHF/ч, лифт к замку рядом', day: 7 },

@@ -1,5 +1,5 @@
 // Сгенерировано build.mjs. Хранит сайт и фото для работы без интернета.
-const V = 'alps-v952a3de280';
+const V = 'alps-v73b4568bfe';
 const EXT = 'alps-ext';
 const CORE = ["./","index.html","manifest.webmanifest","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","img/aosta.jpg","img/bard.jpg","img/bellinzona.jpg","img/belmonte.jpg","img/borgo-bard.jpg","img/campiglia.jpg","img/capodanno.jpg","img/ceresole.jpg","img/cervinia.jpg","img/chamonix.jpg","img/champorcher.jpg","img/cioccolata.jpg","img/cluses.jpg","img/gotthard.jpg","img/gruyeres.jpg","img/hero.jpg","img/ivrea.jpg","img/luzern.jpg","img/noasca.jpg","img/panino.jpg","img/pasticcio.jpg","img/piamprato.jpg","img/pila.jpg","img/polenta.jpg","img/risotto.jpg","img/skyway.jpg","img/tartiflette.jpg","img/tunnel.jpg","img/turin.jpg","img/vevey.jpg"];
 self.addEventListener('install', (e) => {

@@ -520,8 +520,8 @@
       ['Замок Грюйер внутри', b.gruyeres ? (reg * 13 + sen * 9 + (kidFree ? 0 : 5)) * fx : 0, b.gruyeres ? '13 CHF, 65+ — 9 CHF' : 'гуляем снаружи бесплатно'],
     ];
     const ski = [['Пьямпрато, 1 января', b.piamprato ? BUDGET.piamprato.kid + b.piamAdults * BUDGET.piamprato.a : 0, b.piamprato ? `ребёнок: лента и прокат; взрослых на лыжах: ${b.piamAdults}` : 'только санки']];
-    const m = BUDGET.cinema[b.cinema];
-    tickets.push(['Турин: Музей кино', m ? adults * m.a + m.k : 0, m ? m.name : 'не идём']);
+    tickets.push(['Турин: Палаццо Мадама', b.madama ? reg * BUDGET.madama.a + sen * BUDGET.madama.s : 0, b.madama ? BUDGET.madama.name : 'не идём']);
+    tickets.push(['Турин: каток для дочки', b.rink ? BUDGET.rink : 0, b.rink ? 'вход и коньки, ≈ по ценам прошлого сезона' : 'не катаемся']);
     const food = [
       ['Супермаркеты', b.grocery * 7 + b.nye, `${b.grocery} €/день × 7 + новогодний стол ${b.nye} €`],
       ['Пиццерии', b.pizza * b.pizzaCost, `${b.pizza} × ≈ ${b.pizzaCost} € на пятерых`],
@@ -559,7 +559,7 @@
           ${group('2 января: канатка в Червинии', 'cable-car', seg('cervLift', 'Куда поднимаемся', [['none', 'не поднимаемся'], ['pm', 'Plan Maison, 2555 м'], ['pr', 'Plateau Rosà, 3480 м']]))}
           ${group('Билеты', 'ticket', sw('bard', 'Музеи крепости Форте-ди-Бард', BUDGET.bard.name) + sw('gruyeres', 'Заходим внутрь замка Грюйер', 'в плане только бесплатная прогулка снаружи'))}
           ${group('1 января: Пьямпрато', 'snowflake', sw('piamprato', 'Дочка катается на учебной ленте', 'лента Baby Park и прокат') + seg('piamAdults', 'Взрослых на лыжах', [[0, '0'], [1, '1'], [2, '2']]))}
-          ${group('4 января: Турин', 'clapperboard', seg('cinema', 'Музей кино в Моле-Антонеллиана', [['none', 'не идём'], ['museum', 'музей'], ['combo', 'музей и лифт']]))}
+          ${group('4 января: Турин', 'castle', sw('madama', 'Заходим в Палаццо Мадама', BUDGET.madama.name) + sw('rink', 'Каток на Piazza Solferino', 'вход и прокат коньков для дочки, ≈ 12 €'))}
           ${group('Еда', 'utensils', num('grocery', 'Продукты на день', '€', 5, 0, 300) + num('nye', 'Надбавка на новогодний стол', '€', 5, 0, 500) + seg('pizza', 'Походов в пиццерию', [[0, '0'], [1, '1'], [2, '2']]) + num('pizzaCost', 'Чек в пиццерии на пятерых', '€', 5, 0, 300) + num('coffee', 'Кофе и шоколад в барах', '€/день', 1, 0, 100))}
           ${group('Жильё', 'bed-double', num('stay', 'Если хотите учесть жильё', '€', 10, 0, 10000))}
           <button type="button" class="btn btn-ghost justify-self-start" data-b-reset>${icon('rotate-ccw')}Сбросить к значениям по умолчанию</button>

@@ -63,10 +63,10 @@ Scene: a little red fox cub in a striped scarf, holding a thermos and binoculars
 Scene: a small hedgehog wearing a shiny knight helmet, proudly guarding a huge stone fortress on a rocky hill in a snowy valley, juggling three bright oranges.
 ```
 
-**day6 — Орлёнок-киношник из Турина**
+**day6 — Орлёнок-конькобежец из Турина**
 
 ```
-Scene: a fluffy golden eagle chick as a little film director with a beret and an old movie camera, standing in front of a tall slender tower with a pointed spire (Mole Antonelliana, Turin), a film reel and a clapperboard at its feet, snowy Alps far on the horizon.
+Scene: a fluffy golden eagle chick ice skating on a Christmas ice rink with a striped scarf and red mittens, wooden market stalls with fairy lights around, a tall slender tower with a pointed spire (Mole Antonelliana, Turin) behind, snowy Alps far on the horizon.
 ```
 
 **day7 — Медвежонок Телль**
@@ -78,5 +78,5 @@ Scene: a brown bear cub dressed as William Tell, with a green hat with a feather
 **grand — Вся команда «Новогодних Альп»**
 
 ```
-Scene: a cheerful group of seven animal friends riding together in a small blue family car with skis on the roof, on a winding snowy Alpine road: a crane chick in a knight helmet, a marmot mountaineer with a rope, a baby ibex in a red ski helmet, a fox cub in a striped scarf in front of the Matterhorn, a hedgehog in a knight helmet, a golden eagle chick with a movie camera and a bear cub with an apple on its head. Confetti and little stars around. This one may have a soft snowy landscape instead of a plain background.
+Scene: a cheerful group of seven animal friends riding together in a small blue family car with skis on the roof, on a winding snowy Alpine road: a crane chick in a knight helmet, a marmot mountaineer with a rope, a baby ibex in a red ski helmet, a fox cub in a striped scarf in front of the Matterhorn, a hedgehog in a knight helmet, a golden eagle chick on ice skates and a bear cub with an apple on its head. Confetti and little stars around. This one may have a soft snowy landscape instead of a plain background.
 ```

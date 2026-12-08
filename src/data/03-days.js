@@ -152,7 +152,7 @@ const DAYS = [
   /* ---------- ДЕНЬ 6 ---------- */
   {
     n: 6, date: '2027-01-04', wd: 'понедельник', wdShort: 'пн', img: 'turin.jpg',
-    title: 'Турин под аркадами', sub: 'Смотровая с видом на Альпы, королевские площади, крытые галереи и Музей кино в башне Моле-Антонеллиана.',
+    title: 'Турин под аркадами', sub: 'Смотровая с видом на Альпы, королевские площади и крытые галереи, дворец-замок Палаццо Мадама и рождественский каток для дочки.',
     km: 126, drive: '≈ 2 ч 40 мин', sunset: '16:57', route: ['convento', 'vittorio-park', 'convento'],
     profile: [{ n: 'Конвенто', alt: 910 }, { n: 'Понт', alt: 461 }, { n: 'Турин', alt: 239 }, { n: 'Каппуччини', alt: 284 }, { n: 'Турин', alt: 239 }, { n: 'Конвенто', alt: 910 }],
     alerts: [
@@ -164,9 +164,11 @@ const DAYS = [
       { t: '10:30', t2: '11:15', k: 'stop', ic: 'mountain', title: 'Смотровая Монте-деи-Каппуччини', d: 'Город, башня Моле и Альпы на горизонте.', place: 'cappuccini' },
       { t: '11:30', t2: '13:30', k: 'key', ic: 'landmark', title: 'По аркадам: Via Po, Piazza Castello, Piazza San Carlo', guide: 'turin' },
       { t: '13:30', t2: '14:30', k: 'stop', ic: 'pizza', title: 'Обед: фарината и пицца в Piero’s', place: 'pieros' },
-      { t: '14:30', t2: '16:30', k: 'key', ic: 'clapperboard', title: 'Музей кино в Моле-Антонеллиана', d: 'Билеты на лифт купите онлайн заранее.', place: 'mole' },
-      { t: '16:45', k: 'drive', title: 'Дорога домой', km: '63 км', dur: '1 ч 20 мин' },
-      { t: '18:05', k: 'stop', ic: 'house', title: 'Дома: запеканка и чемоданы', place: 'convento' },
+      { t: '14:40', t2: '15:40', k: 'key', ic: 'castle', title: 'Палаццо Мадама: римские ворота, замок и дворец', d: 'Две тысячи лет в одном здании на Piazza Castello. Внутри парадная лестница Юварры и залы с росписями. Взрослые 12 €, 65+ 10 €, дочке бесплатно.', place: 'madama', guide: 'turin' },
+      { t: '15:45', t2: '16:30', k: 'stop', ic: 'snowflake', title: 'Каток в рождественской деревне на Piazza Solferino', d: 'Дочка катается, взрослые гуляют по ярмарке и пьют горячий шоколад. Деревня работает до 6 января.', place: 'solferino' },
+      { t: '16:30', t2: '16:50', k: 'stop', ic: 'footprints', title: 'Пешком к паркингу', d: 'Через Via Roma и Piazza Castello к Piazza Vittorio Veneto, около 20 минут.', place: 'vittorio-park' },
+      { t: '16:50', k: 'drive', title: 'Дорога домой', km: '63 км', dur: '1 ч 20 мин' },
+      { t: '18:10', k: 'stop', ic: 'house', title: 'Дома: запеканка и чемоданы', place: 'convento' },
     ],
     guides: ['turin'],
     dinner: 'pasticcio',

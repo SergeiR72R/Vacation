@@ -7,11 +7,8 @@ const BUDGET = {
   tollBase: 23.5 + 15 + 4.8 + 19 + 8,
   bard: { name: 'билет 15 €, 65+ — 12 €, до 18 лет бесплатно', a: 15, s: 12, k: 0 },
   piamprato: { kid: 17, a: 30 }, // ребёнок: лента 5 + прокат ≈ 12; взрослый: билет 10 + прокат ≈ 20
-  cinema: {
-    none: null,
-    museum: { name: 'музей: 18 €, ребёнок 6+ лет — 16 €', a: 18, k: 16 },
-    combo: { name: 'музей и лифт: 23 €, ребёнок — 20 €', a: 23, k: 20 },
-  },
+  madama: { name: 'Палаццо Мадама: 12 €, 65+ 10 €, до 18 лет бесплатно', a: 12, s: 10 },
+  rink: 12, // каток для дочки: вход ≈ 8 € и коньки ≈ 4 €, цены прошлого сезона
   parkBase: 40, // Грюйер 2 CHF, Веве 2 CHF, Шамони ≈ 5 €, Червиния 10 €, Турин 11 €, Беллинцона 3 CHF, Люцерн 6 CHF
   cerv: {
     none: null,
@@ -21,7 +18,7 @@ const BUDGET = {
   defaults: {
     seniors: 2, kidUnder8: true, cons: 7.5, fuel: 1.92, vignette: true,
     bard: true, gruyeres: false,
-    piamprato: true, piamAdults: 0, cinema: 'museum', cervLift: 'pr',
+    piamprato: true, piamAdults: 0, madama: true, rink: true, cervLift: 'pr',
     grocery: 55, nye: 60, pizza: 1, pizzaCost: 75, coffee: 10, stay: 0,
   },
 };
@@ -49,7 +46,6 @@ const CHECKLIST = [
     name: 'Билеты и звонки', items: [
       { id: 'c-neve', t: 'Pianeta Neve: узнать, открыт ли склон 1 января', d: 'Веб-камера на pngp.it и телефоны 349 758 8764, 347 871 8345.' },
       { id: 'c-adamo', t: 'Пиццерия Da Adamo: уточнить воскресный вечер', d: '+39 347 691 6227' },
-      { id: 'c-cinema', t: 'Турин: билеты на лифт Моле онлайн накануне' },
     ],
   },
   {
@@ -108,7 +104,7 @@ const LINKS = [
       { k: 'web', t: 'Канатки Червинии', s: 'Тарифы и правила билетов', u: 'https://cervinia.it/en/note-e-regolamento-di-biglietteria' },
       { k: 'web', t: 'Форте-ди-Бард', s: 'Часы и цены', u: 'https://www.fortedibard.it/en/useful-information/' },
       { k: 'web', t: 'Pianeta Neve, Пьямпрато', s: 'Сайт станции', u: 'https://www.pianeta-neve.it' },
-      { k: 'web', t: 'Музей кино, Турин', s: 'Билеты онлайн', u: 'https://cinema.museitorino.it/' },
+      { k: 'web', t: 'Палаццо Мадама, Турин', s: 'Часы и цены', u: 'https://www.palazzomadamatorino.it/it/visita-il-museo/orari/' },
     ],
   },
 ];

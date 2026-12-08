@@ -46,7 +46,7 @@ const PRIZES = {
   3: { img: 'prizes/day3.jpg', name: 'Козерожек на лыжах', who: 'козерог' },
   4: { img: 'prizes/day4.jpg', name: 'Лисёнок у Маттерхорна', who: 'лиса' },
   5: { img: 'prizes/day5.jpg', name: 'Ёжик — страж крепости', who: 'ёжик' },
-  6: { img: 'prizes/day6.jpg', name: 'Орлёнок-киношник из Турина', who: 'орёл' },
+  6: { img: 'prizes/day6.jpg', name: 'Орлёнок-конькобежец из Турина', who: 'орёл' },
   7: { img: 'prizes/day7.jpg', name: 'Медвежонок Телль', who: 'медведь' },
   grand: { img: 'prizes/grand.jpg', name: 'Вся команда «Новогодних Альп»', who: 'все звери' },
 };
